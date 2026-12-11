@@ -1,0 +1,15 @@
+# Large or regenerable outputs: keep summaries and figures, not per-item predictions or checkpoints
+04_experiments/*/results/preds/
+04_experiments/*/results_qwen/preds/
+ckpt/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+01_literature/pdfs/*.pdf
+
+# Not published (GitHub repo, 2026-12-11): per-item predictions, model weights, slide exports
+*.npz
+*.safetensors
+04_experiments/E1_student_ladder/checkpoints_mac_pilot/
+How much smaller can a model be if it only has to decide*.pdf

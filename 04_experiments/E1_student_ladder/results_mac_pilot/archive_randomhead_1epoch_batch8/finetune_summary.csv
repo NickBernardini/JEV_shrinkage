@@ -1,0 +1,2 @@
+task,family,model,lr,val_accuracy,params,lora_r,epochs,n_train,seed,minutes,n,accuracy,log_loss,brier,ece,auroc,mean_conf,timestamp
+typed_noul,finetune,EleutherAI/pythia-70m,0.0001,0.6833333333333333,44672002,0,1,1494,0,1.5164645473162333,600,0.6666666666666666,0.6134547928152745,0.4261400469927618,0.0733269515191151,0.6547,0.6078755898003919,2026-11-21 19:17:42

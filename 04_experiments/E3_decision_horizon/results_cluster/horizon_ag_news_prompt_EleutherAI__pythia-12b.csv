@@ -1,0 +1,10 @@
+n_tokens,disagreement,accuracy,_part
+0,0.844,0.234,ag_news_prompt
+4,0.416,0.408,ag_news_prompt
+8,0.285,0.456,ag_news_prompt
+16,0.238,0.512,ag_news_prompt
+32,0.168,0.507,ag_news_prompt
+64,0.025,0.478,ag_news_prompt
+128,0.001,0.471,ag_news_prompt
+256,0.0,0.471,ag_news_prompt
+384,0.0,0.471,ag_news_prompt

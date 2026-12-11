@@ -1,0 +1,19 @@
+# Floors, ceilings and two labels of each task. All numbers in percent.
+# floor_test_mfc / floor_dev_mfc: "Most Frequent Class" baseline, SuperGLUE paper Tables 3 (test) and 4 (dev).
+# human_test: SuperGLUE Table 3 "Human (est.)". best_published: max of T5-11B (Raffel Table 14) and the "Fine-tune SOTA"
+# column of GPT-3 Table H.1. ceiling = max(human_test, best_published).
+# evidence_in_input (A PRIORI, fixed before running E0, from the task descriptions in SuperGLUE section 3.2):
+#   yes = the input text contains what the answer needs; partial = text given but stored knowledge also needed;
+#   no = the answer rests on everyday/commonsense knowledge not stated in the input.
+# lm_native_format (POST HOC, added after seeing E0): yes = the decision is a choice between continuations or fillers
+#   that a language model can score directly (ReCoRD cloze, COPA alternatives); no = the decision is a label word
+#   (yes/no, true/false, entailment) the model must infer from the prompt. SuperGLUE's WSC is the true/false version.
+task,metric,floor_test_mfc,floor_dev_mfc,human_test,best_published,ceiling,evidence_in_input,lm_native_format,evidence_note
+BoolQ,acc,62.3,62.2,89.0,91.2,91.2,yes,no,Wikipedia passage containing the answer
+CB,acc,48.4,50.0,98.9,96.9,98.9,yes,no,3-way entailment of a clause embedded in the premise
+MultiRC,f1a,61.1,59.9,81.8,88.2,88.2,yes,no,answers drawn from several sentences of the given paragraph
+RTE,acc,50.3,52.7,93.6,92.5,93.6,yes,no,entailment between a given premise and hypothesis
+ReCoRD,acc,32.5,31.5,91.3,93.4,93.4,partial,yes,news passage given but the cloze needs commonsense reasoning
+WiC,acc,50.0,50.0,80.0,76.9,80.0,partial,no,both contexts given but word-sense knowledge is needed
+COPA,acc,50.0,55.0,100.0,94.8,100.0,no,yes,causal commonsense: the answer is not stated in the premise
+WSC,acc,65.1,63.5,100.0,93.8,100.0,no,no,designed to require everyday knowledge and commonsense reasoning

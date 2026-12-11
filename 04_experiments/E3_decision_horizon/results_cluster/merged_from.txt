@@ -1,0 +1,8 @@
+ag_news_finetune
+ag_news_prompt
+anli_finetune
+boolq_finetune
+imdb_finetune
+imdb_prompt
+typed_all_finetune
+typed_noul_finetune

@@ -1,0 +1,14 @@
+# JEV shrinkage study. Lower bounds only, so Colab's preinstalled CUDA build of torch is kept.
+# Versions used on Nick's Mac on 2026-11-21 (round-1 venv): torch 2.15.0, transformers 5.22.2, datasets 5.2.0,
+# scikit-learn 1.9.1, scipy 1.17.1, numpy 2.4.6, pandas 3.1.1, matplotlib 3.11.2.
+torch>=2.1
+transformers>=4.40
+datasets>=2.18
+scikit-learn>=1.3
+scipy>=1.10
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+# optional
+# peft          # for run_finetune.py --lora_r
+# jupytext      # to regenerate the notebook from notebooks/colab_small_experiment.py

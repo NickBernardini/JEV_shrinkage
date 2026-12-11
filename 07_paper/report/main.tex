@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\titlespacing*{\section}{0pt}{0.9em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.6em}{0.2em}
+\newcommand{\R}{\ensuremath{R}}
+\newcommand{\x}{\ensuremath{\times}}
+
+\title{\vspace{-1.6em}\textbf{How much smaller can a model be if it only has to decide?}\\[0.2em]
+\large Measuring the parameter savings of decision models compared with prompted language models}
+\author{Nick Bernardini\\ \small MIT 9.520/6.7910, Fall 2026 --- project report (group 13)}
+\date{\small November 22, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}
+\noindent A \emph{general} language model can write any text. A \emph{decision model}, such as TypeSafe's Jev, only
+picks one answer from a short list. We ask how many times fewer parameters a decision model needs to reach the same
+accuracy as a general model, and why. We use the \emph{same} pretrained models in both roles: as prompted general
+models, and as decision models (a linear probe on their frozen internal states, or full fine-tuning with a small
+output layer). We test two model families (Pythia, 70M--12B parameters; Qwen2.5, 0.5B--14B) on eight tasks,
+always on the same test items. When the answer is contained in the input, decision models matched prompted models
+many times their size: 49--61\x{} on movie reviews (Pythia), more than 30\x{} on Jev's full benchmark against Qwen2.5 and
+more than 265\x{} against Pythia, though only 1--6\x{} on BoolQ with Qwen2.5. Almost none of the saving comes from
+the output layer itself; nearly all of it comes from the cost of getting the answer out through a prompt. When the
+answer depends on facts the model must have memorised, the saving shrinks or reverses (MMLU: the decision model
+needs 1.2--3.3\x{} \emph{more} parameters).
+\end{abstract}
+
+\section{The question}
+Large language models (LLMs) such as GPT-style chatbots are \emph{general}: given a text prompt, they can produce any
+continuation. Many real applications, however, only need a \emph{decision}: is this invoice suspicious (yes/no)? which
+of five categories does this support ticket belong to? A \emph{decision model} is built for exactly that: it reads an
+input and outputs one of $K$ fixed answers. TypeSafe's Jev, which motivated this project, is such a model.
+
+A model's \textbf{size} is its number of \textbf{parameters}, the numbers learned during training (Pythia-70M has 70
+million). Size drives cost: memory, speed, energy, and whether the model can run on a laptop. So we ask:
+\begin{quote}\itshape
+At the same accuracy, how many times fewer parameters does a decision model need than a general model, and what
+determines that number?
+\end{quote}
+We call this number the \textbf{shrink ratio}
+\[
+  \R \;=\; \frac{\text{parameters of the prompted general model}}{\text{parameters of the decision model}}
+  \qquad\text{at equal accuracy on the same test items.}
+\]
+$\R = 50$ means that a prompted model needs 50 times more parameters to be as accurate as the decision model;
+$\R = 1$ means no saving; $\R<1$ means the decision model is the larger one.
+
+Published numbers already hinted that \R{} can be large. On the BoolQ task, prompted GPT-3
+\cite{brown2020} needs roughly 2{,}000\x{} the parameters of fine-tuned T5 \cite{raffel2020} for the same
+accuracy, and on Jev's public leaderboard the best specialised models reach the benchmark's ``teacher agreement''
+level (73.5\%) with about 0.11B parameters, against about 26B for prompted LLMs (about 230\x{}). But those
+comparisons mix model families trained on different data, so they cannot tell what causes the gap. This project
+measures \R{} in a controlled way and explains where it comes from.
+
+\section{Ideas and assumptions}
+\textbf{Idea 1: use one model in different ways.} A pretrained model has three parts: an \emph{embedding} that turns
+words into vectors, a stack of \emph{transformer layers} that compute an internal representation of the text, and a
+\emph{word-output layer} that turns the final representation into a probability for every word in the vocabulary
+(about 50{,}000 words). We use the same pretrained weights in three ways (Figure~\ref{fig:design}). Because the
+weights are identical, any difference in accuracy comes from \emph{how the answer is read out}, not from different
+training data or architecture.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 6mm,
+  box/.style={draw=black!60, rounded corners=2pt, align=left, inner sep=3pt, fill=#1},
+  box/.default=white, arr/.style={-{Stealth[length=2mm]}, black!70, thick}]
+\node[box=black!4, text width=24mm, align=center] (in) {Input text + question\\[1pt]\scriptsize e.g.\ a movie
+review and ``positive or negative?''};
+\node[box=blue!8, text width=27mm, minimum height=19mm, align=center, right=of in] (body) {\textbf{Pretrained
+transformer}\\ embedding + layers\\[2pt]\scriptsize the same weights\\in all three uses};
+\node[box=orange!12, text width=78mm, right=11mm of body, yshift=8.5mm] (lm) {\textbf{Prompted general model:} the
+word-output layer scores all $\sim$50k words; we compare the scores of the allowed answer words (``positive'' vs
+``negative''). \emph{Size: all parameters.}};
+\node[box=teal!10, text width=78mm, below=1.8mm of lm] (probe) {\textbf{Linear probe:} the model is frozen; a small
+linear classifier with $K$ outputs reads one of its internal states. \emph{Size: embedding + layers used + probe.}};
+\node[box=blue!10, text width=78mm, below=1.8mm of probe] (ft) {\textbf{Fine-tuned decision model:} the word-output
+layer is replaced by a $K$-way layer and all weights are trained on labelled examples. \emph{Size: embedding +
+layers + $K$-way layer.}};
+\draw[arr] (in) -- (body);
+\draw[arr] (body.east) -- ++(4mm,0) |- (lm.west);
+\draw[arr] (body.east) -- ++(4mm,0) |- (probe.west);
+\draw[arr] (body.east) -- ++(4mm,0) |- (ft.west);
+\end{tikzpicture}
+\caption{One pretrained model, three ways of reading out a decision. The prompted model is the general reference;
+the probe and the fine-tuned model are decision models.}
+\label{fig:design}
+\end{figure}
+
+\textbf{Idea 2: the saving can be split into three parts.} Going from a prompted general model to a decision
+model changes three things, and their effects multiply:
+\begin{itemize}
+\item \emph{Output layer} ($\R_{\text{head}}$): the decision model drops the 50k-word output layer. This is the only
+saving that comes from the output format itself. Its share of the parameters is large in tiny models (37\% of
+Pythia-70M) but small in big ones (2\% of Pythia-12B).
+\item \emph{Task inference} ($\R_{\text{infer}}$): a prompted model must work out from the prompt which decision is
+being asked and express it as a word. A probe skips this by reading the answer directly from the model's internal
+state. Comparing probe and prompt on the same frozen weights measures this cost.
+\item \emph{Adaptation} ($\R_{\text{adapt}}$): fine-tuning changes all the weights to suit the one decision.
+Comparing the fine-tuned model with the probe measures this.
+\end{itemize}
+So $\R = \R_{\text{head}}\times\R_{\text{infer}}\times\R_{\text{adapt}}$, and the largest factor shows where the
+general model's extra parameters go.
+
+\textbf{Idea 3: a knowledge floor.} Some decisions only need what is written in the input (is this review
+positive?). Others need facts that are not in the input (``Is Canberra the capital of Australia?''). Facts must be
+stored in parameters, and studies of language models find a limited storage rate of about 2 bits of knowledge per
+parameter \cite{allenzhu2024}. A decision model that needs the same facts therefore cannot be much smaller. We
+predict large \R{} when the answer is in the input and $\R\approx1$ when it needs stored facts.
+
+\textbf{Assumptions.} (A1) Size is the number of parameters a deployment must hold, including the embedding.
+(A2) Performance is accuracy on the same test items for every model. (A3) The prompted model gets the easiest
+possible output format: it does not write free text; we only compare its scores for the allowed answer words.
+(A4) The decision model may learn from 5{,}000 labelled examples, while the prompted model sees zero or five
+examples. This asymmetry is the point of the question: a decision model is trained for its decision. (A5) We use
+\emph{base} models (not chat- or instruction-tuned) in both roles.
+
+\textbf{Hypotheses} (stated before the experiments). H0a: the saving is no larger than the output layer alone. H1:
+needing stored facts reduces the saving (knowledge floor). H1b: most of the saving is task inference. H2$'$: the
+saving grows as accuracy approaches its maximum. H3: tasks whose answer is settled by the first few words shrink the
+most. H4: small decision models still rank cases well but become overconfident.
+
+\section{Methodology}
+\textbf{Models.} \emph{Pythia} \cite{biderman2023}: eight sizes (70M, 160M, 410M, 1B, 1.4B, 2.8B, 6.9B, 12B), all
+trained on the same 300 billion tokens (word pieces) of text in the same order, so size is the only thing that changes along the
+``ladder''. \emph{Qwen2.5} \cite{qwen2024}: five sizes (0.5B, 1.5B, 3B, 7B, 14B), trained on far more data; it knows
+more facts and follows prompts much better, which tests whether the results depend on the model family.
+
+\textbf{Tasks} (Table~\ref{tab:tasks}). Six public benchmarks plus two versions of Jev's own benchmark
+(\texttt{typed-decisions}: synthetic business cases, each asking typed questions with fixed answer options; the
+reference answers are the average of three samples from a ``teacher'' model). BoolQ without its passage asks the
+same questions with the evidence removed, so the answer has to come from memory; comparing the two versions changes
+only the need for stored facts. Each task uses 5{,}000 training, 1{,}000 validation and 2{,}000 test items (Jev's
+yes/no version: 1{,}494 / 306 / 600), drawn once with a fixed random seed. Every model sees exactly the same items.
+
+\begin{table}[t]
+\centering\small
+\caption{The eight tasks. \emph{Floor}: accuracy of the best answer that ignores the input (the most frequent label;
+for Jev's tasks, the most frequent answer for each question type, learned on the training data).}
+\label{tab:tasks}
+\begin{tabularx}{\linewidth}{@{}lXccc@{}}
+\toprule
+Task & What must be decided & Options & Answer in the input? & Floor\\
+\midrule
+IMDB \cite{maas2011} & Is a movie review positive or negative? & 2 & yes & 0.52\\
+AG News \cite{zhang2015} & Topic of a news article (world, sports, business, science) & 4 & yes & 0.26\\
+BoolQ \cite{clark2019} & Yes/no question about a Wikipedia passage & 2 & yes & 0.62\\
+BoolQ, no passage & The same questions, passage removed & 2 & no: stored facts & 0.62\\
+ANLI \cite{nie2020} & Does a sentence follow from a premise, contradict it, or neither? & 3 & yes, plus reasoning & 0.35\\
+MMLU \cite{hendrycks2021} & School and professional exam questions, 57 subjects & 4 & no: stored facts & 0.27\\
+Jev yes/no & Yes/no decisions about a business case (Jev's benchmark) & 2 & yes & 0.63\\
+Jev, all & All decisions of Jev's benchmark: yes/no, choose a label, score a level & 2--5 & yes & 0.48\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{The three readouts} (Figure~\ref{fig:design}).
+\emph{Prompting}: the model reads a fixed template, e.g.\ ``Review: \dots\ Sentiment (positive or negative):'',
+and we pick the allowed answer word with the highest probability. We run it with no examples
+(``zero-shot'') and with five solved examples in the prompt (``5-shot''). \emph{Probe} \cite{alain2017}: the model is
+frozen; we take its internal representation of the last word of the prompt at 1/4, 1/2, 3/4 and full depth and train
+a logistic regression (a linear classifier) on the 5{,}000 training items; the depth and the regularisation strength
+are chosen on the validation set. A probe that uses only the first layers counts only those layers in its size.
+\emph{Fine-tuning}: the word-output layer is replaced by a $K$-way layer, which starts as the trained probe, and the
+whole model is then trained on the training items for 3 epochs (``LP-FT'' \cite{kumar2022}); the learning rate is
+chosen on validation from three values. For each base size, the \emph{best decision model} is whichever of probe and
+fine-tuned model has the higher \emph{validation} accuracy; the test set is never used to choose anything.
+
+\textbf{Choosing the fine-tuning recipe without looking at the answer.} A first recipe (one epoch) worked badly on
+the noisy labels of Jev's benchmark. We therefore compared five recipes on the two smallest Pythia models and two
+tasks, and fixed the selection rule before the comparison finished: the recipe with the best mean validation
+accuracy wins. LP-FT for 3 epochs won (0.817, against 0.815 for a randomly initialised output layer trained for 3
+epochs and 0.773 for the original recipe).
+
+\textbf{Measuring \R{}: matched accuracy.} For each decision model with test accuracy $a$, we find the smallest
+prompted size that reaches $a$, interpolating between the measured sizes on a logarithmic size axis after making
+the prompted curve non-decreasing. Then $\R$ = that size divided by the decision model's size. If no prompted model
+in the ladder reaches $a$, we can only say that \R{} is \emph{at least} (largest prompted size)/(decision size): a
+\emph{lower bound}. This needs no assumption about the shape of the curves. Two safeguards keep noise out: a
+decision accuracy counts only if it is above the floor by at least two standard errors and 10\% of the room
+between floor and ceiling, and a lower bound counts only if the decision model beats the best prompted model by at
+least two standard errors of the difference. We compare against the \emph{better} of zero-shot and 5-shot
+prompting, which gives the smaller (conservative) ratio.
+
+\textbf{Measuring \R{}: fitted curves.} Accuracy usually rises with size along an S-shaped curve between the floor
+and a ceiling (the best accuracy possible given label noise). We fit such a curve to each family against
+log-size and read \R{} at a chosen share $u$ of the room between floor and ceiling (e.g.\ $u = 0.5$ is halfway). A
+fitted value is reported only where \emph{both} curves have measured models at that accuracy (within half a decade of
+size); otherwise it would be a guess about models we never ran. Uncertainty comes from the bootstrap
+\cite{efron1993}: we resample the test items 500 times, refit everything, and report the middle 90\% of the
+results as a confidence interval. The same resampled items are used for every model, so model comparisons are paired.
+
+\textbf{Two further experiments.} \emph{Decision horizon}: we cut the main text of each input to its first $n$
+tokens ($n = 0, 4, \dots, 256$) and record after how many tokens 90\% of decisions stop changing ($h_{90}$).
+\emph{Calibration}: whether the models' confidence matches their accuracy, measured by the expected calibration
+error (ECE: the average gap between confidence and accuracy), before and after rescaling the confidence with one
+fitted ``temperature'' \cite{guo2017}, and by AUROC (how well confidence separates right from wrong answers).
+
+\textbf{Compute.} All models ran on MIT's Engaging cluster (NVIDIA H200 GPUs), about 50 GPU jobs and 40 GPU-hours, in
+full 32-bit precision: a check showed that 16-bit ``bfloat16'' arithmetic changes the answers of small Pythia
+models.
+
+\section{Why this methodology is sound}
+\begin{itemize}
+\item \textbf{Controlled comparison.} General and decision model share weights, data and architecture; only the
+readout differs, which removes the confound of comparing different model families.
+\item \textbf{Generous to the general model.} It only ranks the allowed answer words (no free text), and we use the
+better of zero-shot and 5-shot prompting. Real prompted deployments must also write well-formed answers, so on this
+point our ratios are, if anything, too small (but see the base-model limitation in Section~7).
+\item \textbf{No tuning on the test set.} Every choice uses validation data; the fine-tuning recipe was picked by a rule
+fixed in advance.
+\item \textbf{Honest about what was measured.} Matched ratios need no curve shape; where prompting never gets there we
+report a lower bound; fitted values appear only where both curves were measured; noise-level ratios are discarded.
+\item \textbf{Same items, paired uncertainty, two families.} All models are scored on the same items, the bootstrap is
+paired, and every conclusion is checked on both Pythia and Qwen2.5.
+\end{itemize}
+
+\section{Results}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_curves.pdf}
+\caption{Test accuracy against size for four of the thirteen task--family pairs. Solid: decision models; dashed:
+prompted general models (same weights). (a) \R{} measured: a fine-tuned 0.12B model equals a prompted model of about
+6B. (b) Prompting never rises above the floor: only a lower bound. (c) A fine-tuned Qwen2.5-0.5B beats every prompted
+Qwen2.5 up to 14.8B. (d) Stored facts needed: prompting beats the decision models.}
+\label{fig:curves}
+\end{figure}
+
+\textbf{Three regimes} (Figure~\ref{fig:curves}). On movie reviews (a) the two kinds of curve overlap in accuracy,
+so \R{} is measured directly. On Jev's yes/no decisions with Pythia (b), prompted models stay at or below the floor up
+to 12B (most sizes give the same answer to every case), while a probe on the \emph{same frozen weights} reaches 72\%
+at 70M: the model holds the decision but cannot say it. On MMLU (d), prompting wins.
+
+\textbf{Size of the saving} (Table~\ref{tab:results} and Figure~\ref{fig:ratios}). When the answer is in the input,
+decision models matched prompted models many times their size: 49--61\x{} measured on IMDB, and lower bounds of
+33--265\x{} on AG News, BoolQ, ANLI and both versions of Jev's benchmark with Pythia. With Qwen2.5 the ratios are
+smaller but still large on Jev's benchmark (54\x{} at halfway accuracy on the full benchmark, 33\x{} on its yes/no
+part); on BoolQ with Qwen2.5 they are only 1.2--5.7\x{}. Where the answer needs stored facts, the saving is small or
+absent: with Pythia no decision model rises clearly above the floor on BoolQ-without-passage or MMLU; with Qwen2.5
+the ratios are 1.3--5.1\x{} on BoolQ without passage, and on MMLU the decision model needs 1.2--3.3\x{}
+\emph{more} parameters.
+
+\begin{table}[t]
+\centering\small
+\caption{Shrink ratios against the better of zero-shot and 5-shot prompting. \emph{Measured}: matched-accuracy
+ratios (decision model's test accuracy in brackets). \emph{Lower bound}: no prompted model reaches that accuracy.
+\emph{Fitted}: S-curves at share $u$ of the room between floor and ceiling, only where both curves were measured
+(90\% bootstrap interval). ``--'': nothing measurable.}
+\label{tab:results}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Task & Family & Measured \R{} & Lower bound & Fitted \R{} & at $u$\\
+\midrule
+IMDB & Pythia & 61\x{} (84.4\%), 49\x{} (90.4\%) & & 75\x{} [59, 98] & 0.75\\
+AG News & Pythia & & $>$265\x{} (90.2\%) & & \\
+BoolQ & Pythia & & $>$33\x{} (75.5\%) & & \\
+ANLI & Pythia & & $>$33\x{} (40.6\%) & & \\
+Jev yes/no & Pythia & & $>$265\x{} (72.7\%) & & \\
+Jev, all & Pythia & & $>$265\x{} (59.7\%) & & \\
+BoolQ & Qwen2.5 & 1.2--5.7\x{} (82--87\%) & & 3.6\x{} [2.0, 5.4] & 0.75\\
+Jev yes/no & Qwen2.5 & & $>$9.6\x{} (84.3\%) & 33\x{} [22, 55] & 0.5\\
+Jev, all & Qwen2.5 & & $>$30\x{} (68.8\%) & 54\x{} [45, 66] & 0.5\\
+\midrule
+BoolQ, no passage & Pythia & -- & -- & -- & \\
+MMLU & Pythia & -- & -- & -- & \\
+BoolQ, no passage & Qwen2.5 & 1.3--5.1\x{} (66--69\%) & & -- & \\
+MMLU & Qwen2.5 & 0.30--0.82\x{} (60--66\%) & & 1.0\x{} [0.85, 1.1] & 0.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_ratios.pdf}
+\caption{Shrink ratio \R{} for every task and family, against the better prompting style. Filled dots: measured
+ratios (one per decision model). Open dots with arrows: lower bounds (prompting never reaches that accuracy, so the
+true \R{} lies further right). Dotted line: equal size ($\R=1$).}
+\label{fig:ratios}
+\end{figure}
+
+\textbf{Where the saving comes from.} The output layer explains almost nothing: it could buy at most 1.6\x{} even in
+principle (it is 37\% of the smallest Pythia), and in our fits $\R_{\text{head}}$ is at most 1.15\x{}, so H0a is
+rejected. Task inference explains almost everything, as
+H1b predicts. On Jev's full benchmark with Qwen2.5, the 54\x{} saving splits into 36\x{} for task inference, 1.4\x{}
+for adaptation and 1.07\x{} for the output layer. The general model already contains the decision; what costs
+parameters is being able to produce it through a prompt.
+
+\textbf{The knowledge floor holds across tasks} (H1). Tasks that need stored facts show little or no saving (MMLU,
+BoolQ without passage), while most input-based tasks show large savings. For Pythia the BoolQ contrast is clean: with the passage, a
+decision model beats every prompted model by a wide margin; without it, no model of any kind learns the task, because
+Pythia does not hold the facts. With Qwen2.5 the two BoolQ versions give similar small ratios, so this particular
+contrast is inconclusive there.
+
+\textbf{The general model matters as much as the task.} Qwen2.5 prompts far better than Pythia, and its ratios are
+much smaller on the same tasks (BoolQ: 1.2--5.7\x{} against more than 33\x{}; Jev's benchmark: tens instead of
+hundreds). The decision models of the two families have similar sizes; what changes is how large the prompted model
+must be. \R{} is therefore a property of the pair (task, general model), not of the task alone.
+
+\textbf{What did not hold.} H2$'$: within a ladder, the saving does not grow towards the ceiling; on Jev's full
+benchmark with Qwen2.5 it is 58--88\x{} at $u=0.25$, 54--59\x{} at $0.5$ and 33\x{} at $0.75$ (ranges over the two
+prompting styles), although published comparisons between model families had suggested the opposite. H3: the decision horizon does not predict the
+saving. Fine-tuned Pythia-1.4B settles 90\% of its decisions after 17 tokens on AG News and 90 tokens of a
+224-token review on IMDB, but needs essentially the whole case on Jev's tasks (200--290 tokens), which are among those
+with the \emph{largest} savings (as is AG News). H4: small models do not keep their ranking quality (AUROC is lower for smaller models in
+most families), and fine-tuned Pythia becomes \emph{more} overconfident as it grows on ANLI and both BoolQ versions. A
+single temperature removes most miscalibration at every size (median ECE from 0.08--0.15 down to 0.02--0.04).
+
+\textbf{Jev on our curves.} Jev's parameter count is not public, so we only place it as an \emph{effective size}
+\cite{xiao2024}: the size at which our models reach Jev's published accuracy. On Jev's yes/no decisions (77.5\%),
+Pythia decision models reach it at about 0.7--0.8B, while no prompted Pythia up to 12B, and no prompted Qwen2.5 up
+to 14.8B, does. On the full benchmark (72.7\%), Qwen2.5 decision models reach it at 0.8--1.0B, and prompted Qwen2.5
+never does (61.2\% at 14.8B). A fine-tuned Qwen2.5-1.5B even scores 78.3\%; it is trained on this benchmark's own
+training data, while Jev is a general decision model, so this is not a verdict on Jev.
+
+\section{Why the results matter}
+For practitioners, the results say when a small dedicated model is worth building: when the evidence is in the
+input, a model of about 1B parameters trained for the decision can match prompted models of 15B or more, at a fraction
+of the cost; when the decision depends on world knowledge, it cannot, because the parameters that store the facts are
+needed either way. For understanding large models, the decomposition shows that the extra parameters a prompted model
+needs are spent neither on the output format nor on knowing the answer, but on working out from a prompt what is being
+asked. Better prompt-following (as in Qwen2.5) shrinks exactly this part.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Base models only.} Instruction-tuned chat models follow prompts better and would reduce \R{}, as the
+Pythia--Qwen2.5 difference suggests; our ratios describe base models with a plain prompt.
+\item \textbf{Limited size ranges.} Many ratios are lower bounds because prompted Pythia never rises within 12B, and
+decision models are often past halfway at the smallest size (45M on IMDB), so the halfway fit is rarely measurable.
+\item \textbf{Two families, eight tasks, one seed.} Qwen2.5 was fine-tuned at two sizes only; each result uses one
+draw of the data and one training run per setting.
+\item \textbf{Size is not cost.} Parameter count is a proxy for memory and speed. Jev's accuracy is taken from
+published results, and its benchmark's labels come from a teacher model, so they contain noise.
+\end{itemize}
+
+\section{Conclusion}
+Using the same pretrained models as prompted general models and as decision models, we found that a decision model
+can be tens to hundreds of times smaller at equal accuracy when the answer is in the input, that this saving comes
+almost entirely from the cost of getting the answer out through a prompt rather than from the output layer, and that
+it shrinks or disappears when the decision needs stored facts. How large the saving is depends on how well the general model
+follows prompts.
+
+\paragraph{AI use.} Claude (Anthropic) assisted with writing and running the experiment code, operating the cluster
+jobs, the analysis and drafting this report, under the author's direction. The author is responsible for checking
+every claim and result before submission. Code, logs and all numbers: project folder \texttt{JEV\_shrinkage}.
+
+\begingroup\footnotesize
+\begin{multicols}{2}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{alain2017} G.~Alain, Y.~Bengio. Understanding intermediate layers using linear classifier probes. ICLR
+workshop, 2017.
+\bibitem{allenzhu2024} Z.~Allen-Zhu, Y.~Li. Physics of language models: Part 3.3, knowledge capacity scaling laws.
+arXiv:2404.05405, 2024.
+\bibitem{biderman2023} S.~Biderman et al. Pythia: a suite for analyzing large language models across training and
+scaling. ICML, 2023.
+\bibitem{brown2020} T.~Brown et al. Language models are few-shot learners. NeurIPS, 2020.
+\bibitem{clark2019} C.~Clark et al. BoolQ: exploring the surprising difficulty of natural yes/no questions. NAACL, 2019.
+\bibitem{efron1993} B.~Efron, R.~Tibshirani. An Introduction to the Bootstrap. Chapman \& Hall, 1993.
+\bibitem{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, K.~Weinberger. On calibration of modern neural networks. ICML, 2017.
+\bibitem{hendrycks2021} D.~Hendrycks et al. Measuring massive multitask language understanding. ICLR, 2021.
+\bibitem{kumar2022} A.~Kumar, A.~Raghunathan, R.~Jones, T.~Ma, P.~Liang. Fine-tuning can distort pretrained features
+and underperform out-of-distribution. ICLR, 2022.
+\bibitem{maas2011} A.~Maas et al. Learning word vectors for sentiment analysis. ACL, 2011.
+\bibitem{nie2020} Y.~Nie et al. Adversarial NLI: a new benchmark for natural language understanding. ACL, 2020.
+\bibitem{qwen2024} Qwen Team. Qwen2.5 technical report. arXiv:2412.15115, 2024.
+\bibitem{raffel2020} C.~Raffel et al. Exploring the limits of transfer learning with a unified text-to-text
+transformer. JMLR 21, 2020.
+\bibitem{xiao2024} C.~Xiao et al. Densing law of LLMs. arXiv:2412.04315, 2024.
+\bibitem{zhang2015} X.~Zhang, J.~Zhao, Y.~LeCun. Character-level convolutional networks for text classification.
+NeurIPS, 2015.
+\end{thebibliography}
+\end{multicols}
+\endgroup
+\end{document}

@@ -1,0 +1,8 @@
+ag_news_gen
+anli_gen
+boolq_closed_gen
+boolq_gen
+imdb_gen
+mmlu_gen
+typed_all_gen
+typed_noul_gen

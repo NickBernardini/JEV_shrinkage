@@ -1,0 +1,5 @@
+boolq_closed_gen
+boolq_gen
+mmlu_gen
+typed_all_gen
+typed_noul_gen

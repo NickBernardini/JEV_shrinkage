@@ -1,0 +1,132 @@
+% New methods for the final paper: E8 (bits), E7 (decision depth, MDL, label efficiency) and the two new controls.
+% Plain-language definitions in the style of the report; numbers marked \tbd{} are filled from 06_results.
+\providecommand{\tbd}[1]{\textcolor{red}{[#1]}}
+
+\subsection{Counting in bits}
+\label{sec:bits}
+Accuracy looks only at the top answer, so two models with the same accuracy can know very different amounts: one
+sure and right, the other barely better than a coin flip. We therefore also measure every model in \emph{bits per
+decision}, which use the whole probability a model gives to the answers, add up across items, and are comparable
+across tasks with different numbers of options. All logarithms are base 2 and all quantities are averages over the
+same test items as before.
+
+\textbf{How much there is to know.} The Shannon entropy of the answers, $H(Y) = -\sum_y p(y)\log_2 p(y)$ with $p$
+the answer frequencies in the test set, is the number of bits a perfect model must supply per decision (at most
+$\log_2 K$ for $K$ options; for Jev's tasks it is computed within each question type). The \emph{floor}
+$H_{\text{floor}}$ is the cross-entropy of the best predictor that ignores the input: the answer frequencies learned
+on the training items (within each question type for Jev's tasks), scored on the test items. It equals $H(Y)$ up to
+the small difference between training and test answer mixes.
+
+\textbf{How much a model knows.} A model's cross-entropy is $\text{CE} = \frac1n\sum_i -\log_2 p(y_i\mid x_i)$, the
+average surprise at the correct answer. Its \emph{usable information} is
+\[ I = H_{\text{floor}} - \text{CE}\quad\text{bits per decision,} \]
+how much less surprised the model is than someone who ignores the input. $I = 0$: the model has learned nothing from
+the input; $I = H_{\text{floor}}$: it is certain and right. This is the ``$\mathcal V$-information'' of
+\cite{xu2020}: the information about the answer that a given kind of model can actually extract, a lower bound on the
+Shannon mutual information between input and answer. Its value on one item is the item's ``pointwise
+$\mathcal V$-information'' \cite{ethayarajh2022}, which lets us compare models item by item with paired bootstraps.
+
+\textbf{Removing scale and preference effects.} A model that ranks the answers well but is over- or under-confident
+should not lose bits only for the scale of its scores. Before measuring CE we rescale every model's scores with one
+fitted ``temperature'' \cite{guo2017}. The temperature is fitted on one half of the test items and applied to the
+other half, then the halves are swapped (``cross-fitting''), so no item is scored with a number fitted on itself.
+Prompted base models also often prefer one answer word regardless of the input (e.g.\ ``yes'') \cite{zhao2021,
+holtzman2021}. For them we additionally report a \emph{bias-corrected} version: one extra number per answer, fitted
+by cross-fitting in the same way. It uses test labels, so it is not a method one could deploy without labels; it is
+the most any per-answer correction could do for prompting, and it makes every ratio below smaller.
+
+\textbf{Bits spent on the format.} A prompted model spreads its probability over its whole vocabulary of $|V|$ word
+pieces ($|V| = $ \tbd{50{,}304} for Pythia, \tbd{151{,}936} for Qwen2.5). The probability it puts on the allowed
+answer words \emph{at all}, $m$, measures how well it understood that an answer is expected; $-\log_2 m$ are the
+\emph{format bits}. A decision model spends 0 format bits by construction.
+
+\textbf{Information-matched \R.} Exactly as in Section~\ref{sec:method}, with bits in place of accuracy: for each
+decision model we find the smallest prompted size that extracts as many bits, interpolating on log-size after making
+the prompted curve non-decreasing, and report a lower bound when no prompted model gets there. The noise safeguards
+are translated directly: a decision model counts only if its $I$ exceeds 0 by two standard errors and by 10\% of
+$H_{\text{floor}}$, and a lower bound only if the decision model beats the best prompted model by two standard errors
+of the paired difference. We again compare with the better of zero- and 5-shot prompting.
+
+\textbf{Does the generalist know something the decision model does not?} We pool two models by multiplying their
+probabilities with fitted weights (one weight per model and one bias per answer, cross-fitted) and measure how many
+bits the prompted model adds to the decision model, and the reverse. If the largest prompted model adds about 0 bits
+to a small decision model, the small model already knows everything about the answers that the large one knows.
+
+\textbf{Bits from the evidence.} On BoolQ, the same questions with and without the passage give the bits that come
+from the passage: CE without it minus CE with it, for the same model and the same questions. What remains without
+the passage must come from facts stored in the weights.
+
+\subsection{How deep does a decision go?}
+\label{sec:depth}
+\textbf{First sufficient layer.} A transformer computes its representation of the text in a stack of $L$ identical
+blocks; after each block we can read the representation of the last word. We fit the same logistic-regression probe
+as in Section~\ref{sec:method} after \emph{every} block $l = 0,\dots,L$ (block 0 is the word embedding alone) and ask
+for the first block from which a probe decides as well as a probe on the whole model. ``As well'' means within one
+accuracy point. We find this block, $l^*$, in two ways. (i) On validation data: $l^*$ is the first block whose
+validation accuracy is within one point of the last block's; on the test items we then check it with a one-sided
+non-inferiority test (a paired bootstrap must put the lower 5\% of the accuracy difference above $-1$ point). (ii) On
+the test items alone, testing the blocks in a fixed order from the top down and stopping at the first failure
+\cite{maurer1995, westfall2001}: $l^*$ is the shallowest block such that it and every block above it pass. Testing in
+a fixed order keeps the chance of any false pass at 5\% without further correction, and this second rule also works
+for references without validation predictions (the fine-tuned and the prompted whole model).
+
+\textbf{What depth is worth in size.} A model cut after block $l^*$, with a $K$-way output layer on top, keeps only
+the word embedding and the first $l^*$ blocks. Its size divided into the size of the whole decision model is
+$\R_{\text{depth}}$, the extra shrinkage that depth gives on top of replacing the output layer. Earlier work found
+that many deep blocks of large models can be removed with little loss on question answering \cite{gromov2025} and
+that intermediate layers often give the best representations \cite{skean2025}; we measure where the decision becomes
+readable as a function of model size and task, and translate it into parameters at matched accuracy.
+
+\textbf{How hard is the decision to learn from each block?} The accuracy of a probe says what can be read out, not how
+easily. Following \cite{voita2020, blier2018} we measure the \emph{description length} of the training answers given
+the representation: the answers are sent to a receiver in blocks of growing size, each coded with a probe trained on
+all earlier blocks (the first block with a uniform code). The total number of bits is small when a few examples
+already pin the decision down. We report the \emph{compression}: bits of the uniform code divided by bits of this
+code (1 = nothing learnable; larger = easier).
+
+\textbf{How many labels does the shrinkage cost?} Prompting needs no labelled examples (or five); a decision model
+needs training labels. We retrain the probes on random subsets of $8, 16, \dots, 4096$ and all 5{,}000 training items
+(three random subsets each, keeping every answer represented) and record the test accuracy. From these curves we read
+the number of labelled examples a decision model of each size needs to match the largest prompted model, the
+counterpart of the question ``how many data points is a prompt worth?'' \cite{lescao2021}.
+
+\subsection{Two controls}
+\label{sec:controls}
+\textbf{Generative fine-tuning.} Our decision models replace the word-output layer by a $K$-way layer and are trained
+on the task. To separate the two changes we also fine-tune the \emph{unchanged} language model with the same items,
+recipe and learning rates, training it to write the correct answer word after the prompt; it is evaluated like
+prompting, by ranking the allowed answer words. This model keeps the full vocabulary and can still write free text.
+If it matches the decision model, the shrinkage comes from training on the task, not from removing the ability to
+write; if it falls short, the $K$-way output itself matters.
+
+\textbf{Instruction-tuned prompting.} Base models are not trained to follow instructions, which may make prompting
+look worse than it is in deployed systems. We therefore repeat the prompted ladder with the instruction-tuned
+Qwen2.5 models (0.5B--14B), using their chat format, zero- and 5-shot.
+
+% ---------------------------------------------------------------------------------------------------------------
+% New bibliography items (thebibliography style of main.tex). Venue and year of each checked online on 24 Nov 2026
+% (publisher, PMLR, ACL Anthology, ICLR/NeurIPS proceedings or arXiv); for maurer1995 only the title could be checked
+% (cited in Hothorn, Drug Information Journal 31, 1997), the book details are the standard citation.
+% \bibitem{blier2018} L.~Blier, Y.~Ollivier. The description length of deep learning models. NeurIPS, 2018.
+% \bibitem{ethayarajh2022} K.~Ethayarajh, Y.~Choi, S.~Swayamdipta. Understanding dataset difficulty with
+%   $\mathcal V$-usable information. ICML, 2022.
+% \bibitem{gromov2025} A.~Gromov, K.~Tirumala, H.~Shapourian, P.~Glorioso, D.~Roberts. The unreasonable
+%   ineffectiveness of the deeper layers. ICLR, 2025.
+% \bibitem{holtzman2021} A.~Holtzman, P.~West, V.~Shwartz, Y.~Choi, L.~Zettlemoyer. Surface form competition: why the
+%   highest probability answer isn't always right. EMNLP, 2021.
+% \bibitem{hu2023} J.~Hu, R.~Levy. Prompting is not a substitute for probability measurements in large language
+%   models. EMNLP, 2023.
+% \bibitem{lad2024} V.~Lad, W.~Gurnee, M.~Tegmark. The remarkable robustness of LLMs: stages of inference?
+%   arXiv:2406.19384, 2024.
+% \bibitem{lescao2021} T.~Le~Scao, A.~Rush. How many data points is a prompt worth? NAACL, 2021.
+% \bibitem{maurer1995} W.~Maurer, L.~Hothorn, W.~Lehmacher. Multiple comparisons in drug clinical trials and
+%   preclinical assays: a-priori ordered hypotheses. In J.~Vollmar (ed.), Biometrie in der
+%   chemisch-pharmazeutischen Industrie 6, Fischer, 1995.
+% \bibitem{skean2025} O.~Skean et al. Layer by layer: uncovering hidden representations in language models. ICML, 2025.
+% \bibitem{voita2020} E.~Voita, I.~Titov. Information-theoretic probing with minimum description length. EMNLP, 2020.
+% \bibitem{westfall2001} P.~Westfall, A.~Krishen. Optimally weighted, fixed sequence and gatekeeper multiple testing
+%   procedures. Journal of Statistical Planning and Inference 99, 2001.
+% \bibitem{xu2020} Y.~Xu, S.~Zhao, J.~Song, R.~Stewart, S.~Ermon. A theory of usable information under computational
+%   constraints. ICLR, 2020.
+% \bibitem{zhao2021} Z.~Zhao, E.~Wallace, S.~Feng, D.~Klein, S.~Singh. Calibrate before use: improving few-shot
+%   performance of language models. ICML, 2021.

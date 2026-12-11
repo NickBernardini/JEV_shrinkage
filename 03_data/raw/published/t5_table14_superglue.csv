@@ -1,0 +1,14 @@
+# Source: Raffel et al. 2020, "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+# arXiv:1910.10683 (JMLR 21), Table 14 (p. 39). Decision family = T5, pre-trained on ~1T tokens then FINE-TUNED per task.
+# SuperGLUE TEST sets (official server). Column headers = parameter counts given in the caption:
+# Small 60M, Base 220M, Large 770M, 3B, 11B. Values in percent, copied exactly. ReCoRD "acc" = exact match.
+# n_eval = test-set size from SuperGLUE Table 1 (MultiRC counts answer options).
+task,metric,split,n_eval,setting,60e6,220e6,770e6,3e9,11e9
+BoolQ,acc,test,3245,finetune,76.4,81.4,85.4,89.9,91.2
+CB,acc,test,250,finetune,81.6,94.0,94.8,94.4,96.8
+COPA,acc,test,500,finetune,46.0,71.2,83.4,92.0,94.8
+RTE,acc,test,300,finetune,73.3,81.5,87.8,90.7,92.5
+WiC,acc,test,1400,finetune,66.9,68.3,69.3,72.1,76.9
+WSC,acc,test,146,finetune,70.5,80.8,86.3,90.4,93.8
+MultiRC,f1a,test,1800,finetune,69.3,79.7,83.3,86.8,88.1
+ReCoRD,acc,test,10000,finetune,55.4,74.2,85.9,90.4,93.4

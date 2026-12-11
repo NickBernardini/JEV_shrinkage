@@ -1,0 +1,57 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+W1121 17:54:51.162000 15151 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:08,  9.15it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 677.08it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    step 50/250  loss 1.8829  lr 8.51e-05
+    step 100/250  loss 0.3680  lr 6.38e-05
+    step 150/250  loss 1.3870  lr 4.26e-05
+    step 200/250  loss 0.9680  lr 2.13e-05
+    step 250/250  loss 0.3602  lr 0.00e+00
+[finetune] imdb EleutherAI/pythia-70m lr=0.0001: val acc 0.850 (2.6 min)
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:12,  5.79it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 427.77it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    step 50/250  loss 3.1541  lr 2.55e-04
+    step 100/250  loss 1.9822  lr 1.91e-04
+    step 150/250  loss 0.3422  lr 1.28e-04
+    step 200/250  loss 0.6653  lr 6.38e-05
+    step 250/250  loss 0.6507  lr 0.00e+00
+[finetune] imdb EleutherAI/pythia-70m lr=0.0003: val acc 0.773 (5.7 min)
+[finetune] imdb EleutherAI/pythia-70m: selected lr=0.0001, test acc 0.860, decision-model params 44,672,002
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+W1121 18:04:05.029000 16554 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:09,  8.01it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 594.60it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    step 50/250  loss 0.7862  lr 8.51e-04
+    step 100/250  loss 0.9876  lr 6.38e-04
+    step 150/250  loss 0.6249  lr 4.26e-04
+    step 200/250  loss 2.2501  lr 2.13e-04
+    step 250/250  loss 0.7636  lr 0.00e+00
+[finetune] imdb EleutherAI/pythia-70m lr=0.001: val acc 0.463 (1.7 min)
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:08,  8.76it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 647.56it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/Users/nickbernardini/.pyenv/versions/3.11.9/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

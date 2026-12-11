@@ -1,0 +1,359 @@
+=== 18:08:43 prompt+probe small typed_noul
+W1121 18:08:47.646000 17535 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/76 [00:00<00:08,  8.78it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 657.55it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[prompt] typed_noul EleutherAI/pythia-70m shots=0: acc 0.500  (0.2 min)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:34,  4.32it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 560.25it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[prompt] typed_noul EleutherAI/pythia-160m shots=0: acc 0.523  (0.4 min)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<03:15,  1.49it/s]Loading weights:  37%|███▋      | 108/292 [00:00<00:00, 184.46it/s]Loading weights:  56%|█████▌    | 163/292 [00:01<00:00, 166.28it/s]Loading weights:  68%|██████▊   | 200/292 [00:01<00:00, 161.13it/s]Loading weights:  86%|████████▋ | 252/292 [00:01<00:00, 213.37it/s]Loading weights: 100%|██████████| 292/292 [00:01<00:00, 184.43it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[prompt] typed_noul EleutherAI/pythia-410m shots=0: acc 0.507  (1.7 min)
+W1121 18:11:07.581000 18001 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1096.76it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[probe] typed_noul EleutherAI/pythia-70m layer 2/6: acc 0.703 (val 0.730)
+[probe] typed_noul EleutherAI/pythia-70m layer 3/6: acc 0.712 (val 0.737)
+[probe] typed_noul EleutherAI/pythia-70m layer 4/6: acc 0.748 (val 0.723)
+[probe] typed_noul EleutherAI/pythia-70m layer 6/6: acc 0.613 (val 0.690)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:32,  4.59it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 626.40it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[probe] typed_noul EleutherAI/pythia-160m layer 3/12: acc 0.703 (val 0.727)
+[probe] typed_noul EleutherAI/pythia-160m layer 6/12: acc 0.685 (val 0.723)
+[probe] typed_noul EleutherAI/pythia-160m layer 9/12: acc 0.677 (val 0.643)
+[probe] typed_noul EleutherAI/pythia-160m layer 12/12: acc 0.623 (val 0.647)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 68/292 [00:00<00:00, 651.95it/s]Loading weights:  46%|████▌     | 134/292 [00:00<00:00, 298.93it/s]Loading weights:  60%|█████▉    | 174/292 [00:00<00:00, 282.63it/s]Loading weights:  71%|███████   | 208/292 [00:00<00:00, 273.30it/s]Loading weights:  82%|████████▏ | 239/292 [00:00<00:00, 264.58it/s]Loading weights:  91%|█████████▏| 267/292 [00:00<00:00, 250.87it/s]Loading weights: 100%|██████████| 292/292 [00:01<00:00, 279.11it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+=== 2026-11-21 18:28:07 typed_noul: prompt + probe, 70M-410M
+[prompt] typed_noul EleutherAI/pythia-70m shots=0: already done, skipped
+[prompt] typed_noul EleutherAI/pythia-160m shots=0: already done, skipped
+[prompt] typed_noul EleutherAI/pythia-410m shots=0: already done, skipped
+W1121 18:28:15.552000 21633 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[probe] typed_noul EleutherAI/pythia-70m: already done, skipped
+[probe] typed_noul EleutherAI/pythia-160m: already done, skipped
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<04:45,  1.02it/s]Loading weights:  42%|████▏     | 122/292 [00:01<00:01, 152.92it/s]Loading weights:  64%|██████▍   | 187/292 [00:01<00:00, 186.47it/s]Loading weights:  80%|████████  | 235/292 [00:01<00:00, 204.81it/s]Loading weights:  94%|█████████▍| 274/292 [00:01<00:00, 207.93it/s]Loading weights: 100%|██████████| 292/292 [00:01<00:00, 163.28it/s]
+/Users/nickbernardini/.pyenv/versions/3.11.9/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+/Users/nickbernardini/.pyenv/versions/3.11.9/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== 2026-11-21 18:45:04 typed_noul: prompt + probe, 70M-410M
+W1121 18:45:08.649000 24469 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/76 [00:00<00:09,  7.78it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 583.79it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[prompt] typed_noul EleutherAI/pythia-70m shots=0: acc 0.645  (0.2 min)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:20,  7.02it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 931.89it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[prompt] typed_noul EleutherAI/pythia-160m shots=0: acc 0.508  (0.5 min)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:48,  5.95it/s]Loading weights:  68%|██████▊   | 200/292 [00:00<00:00, 913.91it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 837.94it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+/Users/nickbernardini/.pyenv/versions/3.11.9/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== 2026-11-21 18:55:39 typed_noul: prompt + probe, 70M-410M (n_test 1000)
+W1121 18:55:42.869000 26080 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[prompt] typed_noul EleutherAI/pythia-70m shots=0: already done, skipped
+[prompt] typed_noul EleutherAI/pythia-160m shots=0: already done, skipped
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<01:13,  3.98it/s]Loading weights:  48%|████▊     | 140/292 [00:00<00:00, 477.61it/s]Loading weights:  72%|███████▏  | 211/292 [00:00<00:00, 382.82it/s]Loading weights:  90%|█████████ | 263/292 [00:00<00:00, 399.63it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 377.63it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[prompt] typed_noul EleutherAI/pythia-410m shots=0: acc 0.508  (2.0 min)
+W1121 18:57:49.896000 26156 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 977.05it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[probe] typed_noul EleutherAI/pythia-70m layer 2/6: acc 0.718 (val 0.757)
+[probe] typed_noul EleutherAI/pythia-70m layer 3/6: acc 0.750 (val 0.757)
+[probe] typed_noul EleutherAI/pythia-70m layer 4/6: acc 0.742 (val 0.760)
+[probe] typed_noul EleutherAI/pythia-70m layer 6/6: acc 0.725 (val 0.747)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:20,  7.27it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 976.72it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[probe] typed_noul EleutherAI/pythia-160m layer 3/12: acc 0.738 (val 0.727)
+[probe] typed_noul EleutherAI/pythia-160m layer 6/12: acc 0.742 (val 0.717)
+[probe] typed_noul EleutherAI/pythia-160m layer 9/12: acc 0.742 (val 0.730)
+[probe] typed_noul EleutherAI/pythia-160m layer 12/12: acc 0.717 (val 0.720)
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:46,  6.24it/s]Loading weights:  62%|██████▏   | 180/292 [00:00<00:00, 832.87it/s]Loading weights:  97%|█████████▋| 282/292 [00:00<00:00, 896.37it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 784.85it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+/Users/nickbernardini/.pyenv/versions/3.11.9/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== 2026-11-21 19:08:06 typed_noul: prompt + probe, 70M-410M (n_test 1000)
+[prompt] typed_noul EleutherAI/pythia-70m shots=0: already done, skipped
+[prompt] typed_noul EleutherAI/pythia-160m shots=0: already done, skipped
+[prompt] typed_noul EleutherAI/pythia-410m shots=0: already done, skipped
+W1121 19:08:10.539000 28156 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[probe] typed_noul EleutherAI/pythia-70m: already done, skipped
+[probe] typed_noul EleutherAI/pythia-160m: already done, skipped
+Loading weights:   0%|          | 0/292 [00:00<?, ?it/s]Loading weights:   0%|          | 1/292 [00:00<00:38,  7.50it/s]Loading weights:  58%|█████▊    | 168/292 [00:00<00:00, 853.10it/s]Loading weights:  90%|█████████ | 264/292 [00:00<00:00, 883.93it/s]Loading weights: 100%|██████████| 292/292 [00:00<00:00, 788.64it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[probe] typed_noul EleutherAI/pythia-410m layer 6/24: acc 0.750 (val 0.773)
+[probe] typed_noul EleutherAI/pythia-410m layer 12/24: acc 0.747 (val 0.777)
+[probe] typed_noul EleutherAI/pythia-410m layer 18/24: acc 0.773 (val 0.817)
+[probe] typed_noul EleutherAI/pythia-410m layer 24/24: acc 0.770 (val 0.767)
+=== 2026-11-21 19:14:25 typed_noul: full fine-tuning, 70M and 160M
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+W1121 19:14:29.466000 28930 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 1629.90it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+    step 50/187  loss 0.9922  lr 3.89e-05
+    step 100/187  loss 0.8386  lr 2.47e-05
+    step 150/187  loss 0.8861  lr 1.05e-05
+[finetune] typed_noul EleutherAI/pythia-70m lr=5e-05: val acc 0.597 (1.5 min)
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 771.48it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    step 50/187  loss 0.8414  lr 7.78e-05
+    step 100/187  loss 0.6365  lr 4.94e-05
+    step 150/187  loss 0.9432  lr 2.10e-05
+[finetune] typed_noul EleutherAI/pythia-70m lr=0.0001: val acc 0.683 (1.5 min)
+[finetune] typed_noul EleutherAI/pythia-70m: selected lr=0.0001, test acc 0.667, decision-model params 44,672,002
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.18it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.09it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Loading weights:   0%|          | 0/147 [00:00<?, ?it/s]Loading weights:   1%|          | 1/147 [00:00<00:20,  7.14it/s]Loading weights: 100%|██████████| 147/147 [00:00<00:00, 1034.30it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-160m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    step 50/187  loss 0.7333  lr 3.89e-05
+    step 100/187  loss 0.5215  lr 2.47e-05
+    step 150/187  loss 0.8742  lr 1.05e-05
+[finetune] typed_noul EleutherAI/pythia-160m lr=5e-05: val acc 0.597 (5.7 min)
+Loading weights:   0%|          | 0/147 [00:00<?, ?it/s]Loading weights:   1%|          | 1/147 [00:00<01:12,  2.01it/s]Loading weights: 100%|██████████| 147/147 [00:00<00:00, 293.07it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-160m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Error: command buffer exited with error status.
+	The Metal Performance Shaders operations encoded on it may not have completed.
+	Error: 
+	(null)
+	Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)
+	<AGXG15GFamilyCommandBuffer: 0xb103fbb80>
+    label = <none> 
+    device = <AGXG15GDevice: 0x105db4050>
+        name = Apple M3 
+    commandQueue = <AGXG15GFamilyCommandQueue: 0x105db4c50>
+        label = <none> 
+        device = <AGXG15GDevice: 0x105db4050>
+            name = Apple M3 
+    retainedReferences = 1
+Traceback (most recent call last):
+  File "/Users/nickbernardini/Desktop/JEV_shrinkage/04_experiments/E1_student_ladder/run_finetune.py", line 123, in <module>
+    main()
+  File "/Users/nickbernardini/Desktop/JEV_shrinkage/04_experiments/E1_student_ladder/run_finetune.py", line 70, in main
+    minutes = models.train_decision_model(net, tok, d["X_train"], d["y_train"], device, lr, a.epochs,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nickbernardini/Desktop/JEV_shrinkage/shrinklab/models.py", line 285, in train_decision_model
+    ids, att = _encode(tok, [texts[j] for j in b], device, max_length)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nickbernardini/Desktop/JEV_shrinkage/shrinklab/models.py", line 103, in _encode
+    return enc["input_ids"].to(device), enc["attention_mask"].to(device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: MPS command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). This error may have been asynchronously reported, so the stack trace below might be incorrect.
+=== 2026-11-21 19:25:28 typed_noul: LoRA fine-tuning, 70M-410M
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+W1121 19:25:33.759000 29361 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 1416.24it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+    step 50/187  loss 0.7434  lr 2.34e-04
+    step 100/187  loss 0.6307  lr 1.48e-04
+    step 150/187  loss 0.7687  lr 6.31e-05
+[finetune] typed_noul EleutherAI/pythia-70m lr=0.0003: val acc 0.633 (1.5 min)
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:07,  9.90it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 733.70it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+    step 50/187  loss 2.9047  lr 7.78e-04
+    step 100/187  loss 0.6821  lr 4.94e-04
+    step 150/187  loss 0.8346  lr 2.10e-04
+[finetune] typed_noul EleutherAI/pythia-70m lr=0.001: val acc 0.597 (1.5 min)
+[finetune] typed_noul EleutherAI/pythia-70m: selected lr=0.0003, test acc 0.622, decision-model params 44,672,002
+Loading weights:   0%|          | 0/147 [00:00<?, ?it/s]Loading weights:   1%|          | 1/147 [00:00<00:16,  9.08it/s]Loading weights: 100%|██████████| 147/147 [00:00<00:00, 1310.17it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-160m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    step 50/187  loss 0.8964  lr 2.34e-04
+    step 100/187  loss 0.8474  lr 1.48e-04
+    step 150/187  loss 0.7782  lr 6.31e-05
+[finetune] typed_noul EleutherAI/pythia-160m lr=0.0003: val acc 0.597 (5.7 min)
+Loading weights:   0%|          | 0/147 [00:00<?, ?it/s]Loading weights:   1%|          | 1/147 [00:00<00:30,  4.85it/s]Loading weights: 100%|██████████| 147/147 [00:00<00:00, 704.34it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-160m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+    step 50/187  loss 2.1486  lr 7.78e-04
+    step 100/187  loss 1.2878  lr 4.94e-04
+    step 150/187  loss 1.1757  lr 2.10e-04
+[finetune] typed_noul EleutherAI/pythia-160m lr=0.001: val acc 0.450 (32.8 min)
+[finetune] typed_noul EleutherAI/pythia-160m: selected lr=0.0003, test acc 0.638, decision-model params 123,691,010
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:50,  5.71it/s]Loading weights:  81%|████████  | 235/291 [00:00<00:00, 1040.33it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 536.49it/s] 
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-410m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/Users/nickbernardini/.pyenv/versions/3.11.9/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+=== 2026-11-21 20:20:03 typed_noul: prompt + probe, 70M-410M (n_test 1000)
+[prompt] typed_noul EleutherAI/pythia-70m shots=0: already done, skipped
+[prompt] typed_noul EleutherAI/pythia-160m shots=0: already done, skipped
+[prompt] typed_noul EleutherAI/pythia-410m shots=0: already done, skipped
+[probe] typed_noul EleutherAI/pythia-70m: already done, skipped
+[probe] typed_noul EleutherAI/pythia-160m: already done, skipped
+[probe] typed_noul EleutherAI/pythia-410m: already done, skipped
+=== 2026-11-21 20:20:06 typed_noul: full fine-tuning (LP-FT), 70M and 160M
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+W1121 20:20:10.249000 32452 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 1602.60it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+    step 50/94  loss 0.4945  lr 4.94e-06
+[finetune] typed_noul EleutherAI/pythia-70m lr=1e-05: val acc 0.653 (before training 0.747; 1.6 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.53it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.47it/s]
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 13/75 [00:00<00:00, 129.98it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 742.38it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-70m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+    step 50/94  loss 1.3559  lr 1.48e-05
+[finetune] typed_noul EleutherAI/pythia-70m lr=3e-05: val acc 0.667 (before training 0.747; 1.7 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.26it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.24it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[finetune] typed_noul EleutherAI/pythia-70m: selected lr=3e-05, test acc 0.695, decision-model params 44,672,002
+Loading weights:   0%|          | 0/147 [00:00<?, ?it/s]Loading weights:   1%|          | 1/147 [00:00<00:17,  8.39it/s]Loading weights: 100%|██████████| 147/147 [00:00<00:00, 1206.41it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: EleutherAI/pythia-160m
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+/Users/nickbernardini/.pyenv/versions/3.11.9/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

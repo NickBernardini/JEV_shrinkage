@@ -1,0 +1,2 @@
+task,family,model,h90_tokens,gamma,median_field_tokens,full_accuracy,n_test,timestamp
+ag_news,prompt,EleutherAI/pythia-12b,44.5520648547179,1.5582167054019076,51.0,0.471,1000,2026-11-22 12:01:46

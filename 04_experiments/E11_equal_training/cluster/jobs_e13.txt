@@ -1,0 +1,8 @@
+python 04_experiments/E13_information/run_e13_probes.py layers --ckpt Qwen/Qwen2.5-0.5B --task mmlu
+python 04_experiments/E13_information/run_e13_probes.py layers --ckpt Qwen/Qwen2.5-0.5B --task typed_all
+python 04_experiments/E13_information/run_e13_probes.py layers --ckpt Qwen/Qwen2.5-0.5B --task boolq
+python 04_experiments/E13_information/run_e13_probes.py layers --ckpt EleutherAI/pythia-410m --task imdb
+python 04_experiments/E13_information/run_e13_probes.py layers --ckpt EleutherAI/pythia-410m --task typed_all
+python 04_experiments/E13_information/run_e13_probes.py layers --ckpt EleutherAI/pythia-410m --task boolq
+python 04_experiments/E13_information/run_e13_probes.py retention --ckpt Qwen/Qwen2.5-0.5B
+python 04_experiments/E13_information/run_e13_probes.py retention --ckpt EleutherAI/pythia-410m

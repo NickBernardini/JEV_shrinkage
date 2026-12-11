@@ -1,0 +1,10 @@
+n_tokens,disagreement,accuracy,_part
+0,0.57,0.362,anli_finetune
+4,0.544,0.372,anli_finetune
+8,0.509,0.374,anli_finetune
+16,0.438,0.388,anli_finetune
+32,0.33,0.437,anli_finetune
+64,0.135,0.412,anli_finetune
+128,0.001,0.425,anli_finetune
+256,0.0,0.424,anli_finetune
+384,0.0,0.424,anli_finetune

@@ -1,0 +1,10 @@
+n_tokens,disagreement,accuracy,_part
+0,0.316,0.611,boolq_finetune
+4,0.291,0.598,boolq_finetune
+8,0.253,0.624,boolq_finetune
+16,0.227,0.652,boolq_finetune
+32,0.174,0.675,boolq_finetune
+64,0.105,0.706,boolq_finetune
+128,0.042,0.739,boolq_finetune
+256,0.004,0.761,boolq_finetune
+384,0.0,0.761,boolq_finetune

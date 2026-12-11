@@ -1,0 +1,2 @@
+python 04_experiments/E11_equal_training/run_base.py --ckpt Qwen/Qwen2.5-0.5B
+python 04_experiments/E11_equal_training/run_base.py --ckpt EleutherAI/pythia-410m

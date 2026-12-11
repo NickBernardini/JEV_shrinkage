@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.0cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xltabular}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parskip}{0.3em plus 0.15em}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.8em}{0.25em}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.15em}
+\newcommand{\R}{\ensuremath{R}}
+\newcommand{\x}{\ensuremath{\times}}
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\short}[1]{\par\smallskip\colorbox{blue!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{In short.} #1}}\par}
+
+\title{\vspace{-1.6em}\textbf{The shrinkage study, step by step}\\[0.2em]
+\large A plain-language guide to every model, method, metric and result}
+\author{Nick Bernardini\\ \small MIT 9.520/6.7910, Fall 2026 --- companion to the final paper (group 13)}
+\date{\small November 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\noindent\textit{How to read this guide.} Each section uses only ideas explained before it. Technical words are in
+\textbf{bold} where they are first explained, and all of them are collected in the glossary (Section~\ref{sec:glossary}).
+All numbers are the same as in the 8-page paper; nothing here is new data.
+
+\section{The question, in plain words}
+\textbf{Two kinds of AI model.} A \term{general model} (like the chatbots everyone knows) can write any text: an
+email, a poem, an answer. A \term{decision model} only has to pick one answer from a short list: ``approve'' or
+``reject'', ``positive'' or ``negative'', one of five categories. TypeSafe's Jev is a decision model: it answers typed
+business questions (yes/no, a label, a level).
+
+\textbf{An analogy.} A general model is like a Swiss-army knife; a decision model is like a single blade. If you only
+ever need to cut, how much smaller can the single blade be and still cut as well?
+
+\textbf{Why size matters.} A model is a huge list of numbers called \term{parameters}, learned during training. Its
+\term{size} $N$ is how many there are. Size sets the memory a model needs, how fast it answers and what it costs
+to run: a model with 0.5 billion parameters (``0.5B'') runs on a laptop; one with 15 billion needs a large graphics
+processor (GPU).
+
+\textbf{The number we measure.} We take a task, a decision model and a general model that are \emph{equally
+accurate} on the same test questions, and divide their sizes:
+\[
+\R = \frac{N_{\text{general}}}{N_{\text{decision}}} \quad\text{at equal accuracy}.
+\]
+We call \R{} the \term{shrink ratio}. $\R = 50$ means the general model needs 50 times more parameters to be as
+accurate; $\R = 1$ means no saving; $\R < 1$ means the decision model is the larger one. We ask three things: how large
+is \R? Where does the saving come from? And when does it disappear?
+
+\short{When the answer can be read from the input text, a decision model can be tens to hundreds of times smaller
+than an equally accurate general model. When the answer needs facts stored in the model's memory, the saving
+disappears. The saving comes from training on the task, not from the decision model's smaller output.}
+
+\section{Background: how a language model works}
+\label{sec:background}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=2.2mm,
+  b/.style={draw=black!60, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=8mm, fill=#1},
+  b/.default=white, arr/.style={-{Stealth[length=1.6mm]}, black!70, thick}]
+\node[b=black!4, text width=22mm] (txt) {``Review: a joy to watch \dots\ Sentiment (positive or negative):''};
+\node[b=black!4, text width=13mm, right=of txt] (tok) {tokens\\(word pieces)};
+\node[b=blue!8, text width=14.5mm, right=of tok] (emb) {embedding\\{\tiny token $\to$ $d$ numbers}};
+\node[b=blue!14, text width=8mm, right=of emb] (b1) {block\\1};
+\node[b=blue!14, text width=8mm, right=of b1] (b2) {block\\2};
+\node[right=1.2mm of b2] (dots) {\dots};
+\node[b=blue!14, text width=8mm, right=1.2mm of dots] (bL) {block\\$L$};
+\node[b=orange!12, text width=17mm, right=of bL] (out) {word-output layer\\{\tiny one score per vocabulary word}};
+\node[b=orange!6, text width=22mm, right=of out, align=left] (prob) {\tiny `` positive'' 0.03\\ `` negative'' 0.004\\
+`` The'' 0.05 \dots\\(sums to 1 over all words)};
+\draw[arr] (txt) -- (tok); \draw[arr] (tok) -- (emb); \draw[arr] (emb) -- (b1); \draw[arr] (b1) -- (b2);
+\draw[arr] (bL) -- (out); \draw[arr] (out) -- (prob);
+\foreach \n in {b1,b2,bL} \draw[teal!70!black, densely dotted, thick] (\n.south) -- ++(0,-3.5mm);
+\node[teal!40!black, font=\tiny, below=4.2mm of b2, xshift=4mm] {a probe can read the last token's numbers after any block};
+\end{tikzpicture}
+\caption{A language model in one picture. The text is cut into tokens; each token becomes a list of $d$ numbers; $L$
+blocks update these numbers one after the other; the word-output layer turns the last token's numbers into a
+probability for every word in the vocabulary. The probabilities shown are invented for illustration.}
+\label{fig:lm}
+\end{figure}
+
+Read this section with Figure~\ref{fig:lm} next to it.
+\begin{enumerate}[leftmargin=1.5em]
+\item \term{Tokens.} Text is cut into \emph{tokens}, word pieces such as ``Sent'' + ``iment''. A model knows a fixed
+\term{vocabulary} of tokens: 50{,}304 for Pythia, 151{,}936 for Qwen2.5 (the two model families we use).
+\item \term{Embedding.} Each token is replaced by a list (a \emph{vector}) of $d$ numbers, its embedding; $d$ is the
+model's \term{width} (512 numbers in the smallest Pythia, 5{,}120 in the largest).
+\item \term{Blocks} (also called \term{layers}). The model applies $L$ blocks one after the other. Each block lets every
+token's vector take in information from the earlier tokens (``attention'') and then transforms it. After a block, the
+vector of the \emph{last} token summarises the text so far; we call it the model's \term{internal state}.
+\item \term{Word-output layer.} After the last block, a big table of $V\times d$ numbers turns the last token's vector
+into one score per vocabulary word. The \emph{softmax} function turns scores into \term{probabilities} that add up to
+1. The word with the highest probability is the model's best guess for the \emph{next} word.
+\item \term{Pretraining.} The parameters (embedding, blocks, output layer) are learned by making the model predict the
+next token of an enormous amount of text: Pythia saw 300 billion tokens, Qwen2.5 about 18 trillion. Along the way it
+learns grammar, facts, and how texts usually continue.
+\item \term{Base and instruction-tuned models.} A \term{base} model has only had pretraining. An
+\term{instruction-tuned} (``Instruct'') model was then trained further to follow instructions in a chat format.
+\end{enumerate}
+
+\section{One model, four ways to get a decision}
+\label{sec:readouts}
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm and 5mm,
+  box/.style={draw=black!60, rounded corners=2pt, align=left, inner sep=2.5pt, fill=#1},
+  box/.default=white, arr/.style={-{Stealth[length=1.8mm]}, black!70, thick}]
+\node[box=black!4, text width=22mm, align=center] (in) {Input text + question\\[1pt]\tiny e.g.\ a review and
+``positive or negative?''};
+\node[box=blue!8, text width=24mm, minimum height=17mm, align=center, right=of in] (body) {\textbf{Pretrained
+model}\\ embedding + blocks\\[1pt]\tiny same weights in every use};
+\node[box=orange!12, text width=92mm, right=9mm of body, yshift=10.5mm] (lm) {\textbf{1. Prompted general model:}
+the output layer scores all words; we compare the allowed answer words. \emph{Size: all parameters.}};
+\node[box=teal!10, text width=92mm, below=1.2mm of lm] (probe) {\textbf{2. Linear probe:} model frozen; a small
+$K$-way classifier reads the last token's state after block $l$. \emph{Size: embedding + $l$ blocks + classifier.}};
+\node[box=blue!10, text width=92mm, below=1.2mm of probe] (ft) {\textbf{3. Fine-tuned decision model:} output layer
+replaced by a $K$-way layer; all weights trained on labels. \emph{Size: embedding + blocks + $K$-way layer.}};
+\node[box=black!5, text width=92mm, below=1.2mm of ft] (gen) {\textbf{4. Control, generative fine-tuning:} output layer
+kept; all weights trained to \emph{write} the answer word. \emph{Size: all parameters.}};
+\draw[arr] (in) -- (body);
+\foreach \t in {lm,probe,ft,gen} \draw[arr] (body.east) -- ++(3.5mm,0) |- (\t.west);
+\end{tikzpicture}
+\caption{The design of the study. The same pretrained model is used in every way, so only the readout changes.}
+\label{fig:design}
+\end{figure}
+
+The central trick of the study (Figure~\ref{fig:design}) is to use the \emph{same} pretrained model both as the
+general model and as the starting point of the decision model. Then the two differ \emph{only} in how the decision
+is read out, and any difference in size is caused by the readout, not by different training data or design.
+$K$ is the number of possible answers (2 for yes/no).
+
+\textbf{1. Prompting (the general model).} We write the input into a fixed \term{template}, for example
+``Review: \textit{[text]}\textbackslash n Sentiment (positive or negative):'', and look at the probability the model
+gives to each allowed \term{answer word} (`` positive'' and `` negative''). The answer is the word with the highest
+probability, even if both are small. \term{Zero-shot}: the template alone. \term{5-shot}: five solved examples are
+placed before it, to show the model what is expected. The size counted is the whole model.
+
+\textbf{2. Linear probe.} The model is \emph{frozen} (not changed). We read the last token's internal state after a
+block and train a \term{logistic regression} on it: for each answer it computes a weighted sum of the $d$ numbers plus
+a constant, and the softmax turns these $K$ scores into probabilities. Only these $K\times(d+1)$ weights are learned,
+from 5{,}000 labelled training examples, with a \term{regularisation} strength (a penalty that keeps the weights small
+and prevents memorising the training set) chosen on separate validation examples. We read after 1/4, 1/2, 3/4 or all
+of the blocks and keep the depth that works best on validation. Because the probe does not need the blocks after it,
+nor the word-output layer, its size is the embedding, the blocks it uses and the small classifier.
+
+\textbf{3. Fine-tuned decision model.} We replace the word-output layer by a $K$-way layer, start that layer from the
+trained probe, and then train \emph{all} weights on the 5{,}000 examples for 3 passes (\term{epochs}). This recipe,
+``linear probing then fine-tuning'' (\term{LP-FT}), protects what the model learned in pretraining. The step size
+(\term{learning rate}) is picked from three values on validation. We chose this recipe in advance with a fixed rule
+on a small pilot. Fine-tuning large models is expensive, so we fine-tuned Pythia up to 1.4B and Qwen2.5 at 0.5B and
+1.5B; above those sizes the decision models are probes. For each size, the \term{best decision model} is the probe or
+the fine-tuned model, whichever is more accurate on validation.
+
+\textbf{4. Two controls.} A control is an extra experiment that rules out an alternative explanation.
+\term{Generative fine-tuning} keeps the whole language model, output layer included, and trains it with the same recipe
+to \emph{write} the correct answer word; it can still write any text. If it is as good as the decision model, the
+saving is due to training on the task, not to removing the ability to write. \term{Instruction-tuned prompting}
+repeats prompting with Qwen2.5-Instruct in its chat format, reading the first token of its reply (adding up ``Yes'',
+``yes'' and `` yes'', and so on). It checks whether base models simply prompt badly.
+
+\section{The models and the computer}
+\begin{table}[t]
+\centering\small
+\caption{The models. Size $N$ = all parameters of the released model (the prompted size). $L$ = number of blocks.}
+\label{tab:models}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Pythia & 70M & 160M & 410M & 1B & 1.4B & 2.8B & 6.9B & 12B\\
+$N$ (billions) & 0.070 & 0.162 & 0.405 & 1.01 & 1.41 & 2.78 & 6.86 & 11.85\\
+$L$ & 6 & 12 & 24 & 16 & 24 & 32 & 32 & 36\\
+\midrule
+Qwen2.5 (and -Instruct) & 0.5B & 1.5B & 3B & 7B & 14B & & & \\
+$N$ (billions) & 0.494 & 1.54 & 3.09 & 7.62 & 14.77 & & & \\
+$L$ & 24 & 28 & 36 & 28 & 48 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Pythia} (Table~\ref{tab:models}) is a set of eight models from 70 million to 12 billion parameters, trained on
+the same 300 billion tokens in the same order. Size is the only thing that changes along this ``ladder'', which makes it
+ideal for asking how accuracy depends on size. \textbf{Qwen2.5} is a modern family of five sizes trained on far more
+data: it knows more facts and follows prompts much better, so it tests whether the conclusions hold for a strong
+general model, and its Instruct versions serve as a control. All computations use 32-bit numbers: a pilot with 16-bit
+numbers changed the answers of small Pythia models. Everything ran on GPUs (mostly H200s) of MIT's Engaging cluster.
+
+\section{The tasks and the data}
+\label{sec:tasks}
+\begin{table}[t]
+\centering\small
+\caption{The eight tasks. Answer words are what the prompted model is scored on. Floor: accuracy of always giving the
+most common answer (for Jev's tasks, per question type). Ceiling: best accuracy known to be reachable. The short
+examples are invented, in the style of each task.}
+\label{tab:tasks}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{30mm}ccc@{}}
+\toprule
+Task & What must be decided, and an example & Answer words & Answer in input? & Floor & Ceiling\\
+\midrule
+IMDB & Is this movie review positive or negative? & negative / positive & yes & 0.52 & 0.97\\
+AG News & Topic of a news article (``Stocks fell as oil prices rose\dots'') & World / Sports / Business / Science & yes & 0.26 & 0.93\\
+BoolQ & Yes/no question about a Wikipedia passage (``is the Pacific larger than the Atlantic?'' + passage) & no / yes & yes & 0.62 & 0.91\\
+BoolQ, no passage & The same questions, passage removed & no / yes & no: stored facts & 0.62 & --\\
+ANLI & Does a sentence follow from a premise, contradict it, or neither? (written to fool models) & true / neither / false & yes, plus reasoning & 0.35 & 0.75\\
+MMLU & Four-option exam questions in 57 subjects (law, medicine, history\dots) & A / B / C / D & no: stored facts & 0.27 & 0.92\\
+Jev yes/no & A business case (e.g.\ an invoice or a support ticket) and a yes/no question about it & no / yes & yes & 0.62 & 0.84\\
+Jev, all & All of Jev's question types: yes/no, pick a label, pick a level & A--E (2--5 options) & yes & 0.48 & 0.83\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Eight tasks} (Table~\ref{tab:tasks}): six public benchmarks and two versions of Jev's own public benchmark
+(called \texttt{typed-decisions}), made of synthetic business cases with typed questions, whose reference answers come
+from a large ``teacher'' model. The tasks were chosen to differ in one key respect: whether the answer can be read from the
+input (``answer in the input'') or needs facts stored in the model (``stored facts''). BoolQ with and without its
+passage is the cleanest contrast: same questions, same answers, only the evidence removed.
+
+\textbf{Three splits.} Every task has a \term{training set} (5{,}000 labelled examples the decision models learn from),
+a \term{validation set} (1{,}000 examples, used only to choose settings such as the probe depth or learning rate) and
+a \term{test set} (2{,}000 examples on which every model is scored). Jev's yes/no task is smaller (1{,}494 / 306 / 600;
+its validation cases are whole business cases that never appear in training). The items are drawn once at random with
+a fixed seed and are the \emph{same for every model}, which makes the comparisons \emph{paired}: every difference is
+measured on identical questions. Two details: BoolQ's official test answers are not public, so its public validation
+set serves as our test set; MMLU has no training set, so its decision models learn from its ``auxiliary'' questions
+(taken from other datasets: ARC, OpenBookQA, RACE and MCTest). Long texts are cut to 384 tokens.
+
+\textbf{Floor and ceiling.} The \term{floor} is the accuracy you get without reading the input, by always giving the
+most common answer (for Jev's tasks, the most common answer of each question type). The \term{ceiling} is the best
+accuracy known to be reachable (human agreement, the teacher's agreement with itself, or the best known model). The
+\term{room} (headroom) is the distance between them; $u$ = (accuracy $-$ floor) / (ceiling $-$ floor) says how much of
+the room a model covers, from 0 to 1.
+
+\section{Measuring the saving, step by step}
+\label{sec:measure}
+\textbf{Step 1: accuracy and its noise.} \term{Accuracy} $a$ is the share of test questions answered correctly. Because
+the test set is a sample, $a$ is uncertain; its \term{standard error} is $\text{SE}=\sqrt{a(1-a)/n}$, about 0.9
+percentage points for $a = 0.8$ and $n = 2{,}000$ questions.
+
+\textbf{Step 2: the prompted curve.} We plot the prompted models' accuracy against their size on a logarithmic scale
+(each step of the axis multiplies size by 10; one factor of 10 is a \term{decade}). Accuracy should not fall as size
+grows, so we smooth the curve so that it never goes down (\term{isotonic regression}: a dip is averaged with its
+neighbour).
+
+\textbf{Step 3: the matched ratio.} For a decision model with accuracy $a$, we find where the smoothed prompted curve
+reaches $a$, interpolating on the log-size scale, and divide. \emph{Worked example} (IMDB): the fine-tuned Pythia-70M
+decision model has 44.7 million parameters (its word-output layer is gone) and is 84.4\% accurate. Prompted with five
+examples, Pythia gets 67.6\% at 1.4B and, after smoothing, 85.0\% at 2.8B; on the log scale it would reach 84.4\% at
+about 2.7B. So $\R = 2.7\text{B} / 44.7\text{M} \approx 61$.
+
+\textbf{Step 4: lower bounds.} Often \emph{no} prompted model reaches the decision model's accuracy. Then we only know
+that \R{} is at least the largest prompted size divided by the decision size. Example (AG News): the fine-tuned
+Pythia-70M reaches 90.2\%, while no prompted Pythia up to 12B gets above 61\%; so $\R > 11.85\text{B} / 44.7\text{M}
+= 265$, written ``$>265$\x''.
+
+\textbf{Step 5: noise safeguards.} A decision model counts only if its accuracy clears the floor by at least two
+standard errors \emph{and} at least 10\% of the room; a lower bound counts only if the decision model also beats the
+best prompted model by two standard errors of the difference. Without these rules, a decision model just 0.2 points
+above a flat prompted curve ``proved'' $\R>336$\x{} on ANLI. Example of the first rule (IMDB): floor 52\%, ceiling 97\%,
+so the room is 45 points and 10\% of it is 4.5 points, more than two standard errors (about 2.2 points); a decision
+model must therefore reach at least 56.5\%.
+
+\textbf{Step 6: being conservative.} For every decision model we compute \R{} against zero-shot and against 5-shot
+prompting and report the \emph{smaller} one, so the numbers favour prompting.
+
+\textbf{Step 7: the S-curve.} Accuracy usually rises with log-size along an S shape, from the floor to the ceiling. We
+fit $A(N) = f + (c-f)\,\sigma\big(s\,(\log_{10}N - m)\big)$, where $f$ is the floor, $c$ the ceiling, $\sigma(z) =
+1/(1+e^{-z})$ the S-shaped function, $m$ the log-size at which a model covers half the room and $s$ the steepness.
+Fitting both curves gives \R{} at any share $u$ of the room, written $\log_{10}\R(u) = \Delta + \delta\,\text{logit}(u)$
+with $\text{logit}(u) = \ln(u/(1-u))$: $\Delta$ is the saving in decades half-way up, $\delta$ says whether it grows
+($\delta>0$) or shrinks toward the ceiling. We report fitted ratios only where both curves were actually measured,
+never extrapolated more than half a decade.
+
+\textbf{Step 8: uncertainty by bootstrap.} To get a range for any number, we redraw the 2{,}000 test questions at
+random with replacement 500 times, recompute the number each time, and report the middle 90\% of the results (the
+90\% \term{interval}). The same redrawn questions are used for every model (a \term{paired bootstrap}).
+
+\textbf{Step 9: where the saving comes from.} The ratio splits exactly into three factors,
+$\R = \R_{\text{head}} \times \R_{\text{infer}} \times \R_{\text{adapt}}$. $\R_{\text{head}}$ is what dropping the
+word-output layer saves: $N/(N - Vd + Kd + K)$, which falls from 1.58 for Pythia-70M (where that layer is 37\% of the
+model) to 1.02 for 12B (2\%). $\R_{\text{infer}}$ compares prompting with a probe on the
+frozen model: the cost of having to work out \emph{from a prompt} what is being asked. $\R_{\text{adapt}}$ compares the
+probe with the fine-tuned model: the gain from training the whole model.
+
+\short{\R{} = prompted size / decision size at the same accuracy, measured on the same questions, against the better
+prompting style, with safeguards against noise and ``$>$'' when prompting never gets there.}
+
+\section{The experiments and what they found}
+\label{sec:experiments}
+The experiments are numbered E0 to E10. E4 (task-aware pruning) and E5 (intrinsic dimension) were planned but not run.
+
+\subsection{E0 and E0b: what published numbers suggest}
+\textbf{E0.} \emph{Question:} do published results already show a saving? \emph{Method:} published accuracies of
+prompted GPT-3 (8 sizes, 125M--175B) and fine-tuned T5 (5 sizes, 60M--11B) on eight SuperGLUE tasks. \emph{Result:}
+on BoolQ, the 60M T5 (76.4\%) matches a prompted GPT-3 of about 120B: $\R\approx1{,}950$. Across tasks \R{} spans
+more than three decades, from below 1\x{} (ReCoRD, COPA) to above 2{,}900\x{} (RTE, WiC). \emph{Limit:} GPT-3 and T5 differ in data, design and training, so E0 cannot say
+\emph{why}. That is what the controlled design of Section~\ref{sec:readouts} fixes.
+
+\textbf{E0b.} \emph{Question:} what does Jev's public leaderboard (about 90 models with stated sizes) show? \emph{Method:}
+for three families (prompted general models; general decision models trained on other decision data; specialists
+trained on the benchmark's own training data) take the best accuracy reached at or below each size. \emph{Result:} at
+the teacher's self-agreement level (73.5\%) a specialist of about 0.11B matches a prompted model of about 26B:
+\R{} $\approx$ 230\x{} [160, 260]. About 7\x{} comes from general decision training and 34\x{} from this task's labels.
+Jev 1.13 (72.7\%) sits, as an \term{effective size} (the size at which a family reaches the same accuracy; Jev's real
+size is not public), where a 24B prompted model, a 3.8B general decision model or a 0.1B specialist sits.
+
+\subsection{E1 and E2: the main measurement}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig2_curves.pdf}
+\caption{Accuracy against size (log scale) on four tasks. Solid lines: decision models; dashed: prompted models built
+from the same weights. Horizontal dash-dot line: Jev's accuracy; dotted: the floor. (a) IMDB: \R{} is measured.
+(b) Jev yes/no, Pythia: prompting never leaves the floor, so \R{} is a lower bound. (c) Jev's full benchmark, Qwen2.5:
+a fine-tuned 0.5B model beats every prompted model up to 14.8B. (d) MMLU, where stored facts are needed: prompting
+wins.}
+\label{fig:curves}
+\end{figure}
+
+\emph{Question:} with the same weights used both ways, how large is \R, and does it depend on whether the answer is
+in the input? \emph{Method:} every model size of both ladders, on every task, prompted (zero- and 5-shot), probed at
+four depths and fine-tuned (E2 adds BoolQ without its passage). \emph{Result} (Figures~\ref{fig:curves}
+and~\ref{fig:ratios}, Table~\ref{tab:results}):
+\begin{itemize}
+\item \textbf{Answer in the input: large savings.} With Pythia, 49--61\x{} on IMDB, and lower bounds of 33\x{} to 265\x{}
+on AG News, BoolQ, ANLI and both Jev tasks. On Jev's tasks prompted Pythia never rises above the floor even at 12B,
+while a probe on the \emph{same frozen} 70M model is 72\% accurate. With Qwen2.5 the savings are smaller but real:
+1.2--5.7\x{} on BoolQ, more than 30\x{} on Jev's full benchmark (fitted: 54\x{} half-way up).
+\item \textbf{Stored facts needed: no saving.} With Pythia, no decision model rises above the noise on BoolQ without
+passage or MMLU. With Qwen2.5, 1.3--5.1\x{} on BoolQ without passage, and on MMLU the decision model needs 1.2--3.3
+times \emph{more} parameters ($\R = 0.30$--$0.82$). This is the \term{knowledge floor}: labels cannot teach facts, so a
+decision model needs as many parameters as the facts require.
+\item \textbf{Not the output layer.} On Jev's full benchmark with Qwen2.5, the 54\x{} splits into 36\x{} task inference
+\x{} 1.4\x{} adaptation \x{} 1.07\x{} output layer. The frozen model already ``knows'' the answer; what costs parameters
+is getting it out through a prompt. In all fits $\R_{\text{head}}\le1.15$.
+\item \textbf{The general model matters.} Qwen2.5 prompts far better than Pythia, so its ratios are much smaller on the
+same tasks: \R{} is a property of the pair (task, general model).
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{All shrink ratios, conservative (decision model's test accuracy in brackets). ``$>$'': lower bound.
+Fitted: S-curves at share $u$ of the room, with 90\% interval. Last column (Qwen2.5 only, from E9): the same decision
+models against instruction-tuned prompting. ``--'': nothing above the noise.}
+\label{tab:results}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{41mm}>{\raggedright\arraybackslash}p{32mm}>{\raggedright\arraybackslash}p{44mm}@{}}
+\toprule
+Task & Family & Against base prompting & Fitted ($u$) [90\% int.] & Against instruct prompting\\
+\midrule
+IMDB & Pythia & 61\x{} (84.4\%), 49\x{} (90.4\%) & 75\x{} (0.75) [59, 98] & \\
+AG News & Pythia & $>$265\x{} (90.2\%) & & \\
+BoolQ & Pythia & $>$33\x{} (75.4\%) & & \\
+ANLI & Pythia & $>$33\x{} (40.6\%) & & \\
+Jev yes/no & Pythia & $>$265\x{} (72.7\%) & & \\
+Jev, all & Pythia & $>$265\x{} (59.7\%) & & \\
+BoolQ & Qwen2.5 & 1.2--5.7\x{} (82--87\%) & 3.6\x{} (0.75) [2.0, 5.4] & 2.2--9.8\x{} (82\%)\\
+Jev yes/no & Qwen2.5 & $>$9.6\x{} (84.3\%) & 33\x{} (0.5) [22, 55] & 29\x{} (77.5\%); $>$9.6\x{} (84.3\%)\\
+Jev, all & Qwen2.5 & $>$30\x{} (68.8\%) & 54\x{} (0.5) [45, 66] & 29\x{} (68.8\%); $>$9.6\x{} (78.4\%)\\
+\midrule
+BoolQ, no passage & Pythia & -- & -- & \\
+MMLU & Pythia & -- & -- & \\
+BoolQ, no passage & Qwen2.5 & 1.3--5.1\x{} (66--69\%) & -- & 1.7--6.8\x{} (66--69\%)\\
+MMLU & Qwen2.5 & 0.30--0.82\x{} (60--66\%) & 1.0\x{} (0.5) [0.85, 1.1] & 0.38--1.2\x{} (48--66\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig3_ratios.pdf}
+\caption{Every shrink ratio on one log scale. Filled dots: measured; open dots with arrows: lower bounds. Left of the
+dotted line the decision model is the larger one.}
+\label{fig:ratios}
+\end{figure}
+
+\textbf{Where Jev sits.} Jev's accuracy (77.5\% on the yes/no questions, 72.7\% on all) is reached by our decision models
+at about 0.7--0.8B (Pythia, yes/no), at 0.5B (Qwen2.5, yes/no) and at 0.8--1.0B (Qwen2.5, all); no prompted base model up
+to 14.8B reaches either, and instruction-tuned Qwen2.5-14B just reaches the yes/no level (77.8\%). A fine-tuned
+Qwen2.5-1.5B even scores 78.3\% on the full benchmark, above Jev, but it is a specialist trained on this benchmark's
+training split, while Jev is a general decision model, so these are effective sizes, not verdicts on Jev.
+
+\subsection{E3: how early is a decision settled?}
+\emph{Question (H3):} do tasks that are settled by the first few words shrink most? \emph{Method:} feed fine-tuned
+Pythia-1.4B only the first 0, 4, 8, \dots, 256 tokens of each text and find $h_{90}$, the number of tokens after which
+90\% of its decisions no longer change. \emph{Result:} AG News is settled after 17 tokens, IMDB after 90 (of 224),
+Jev's tasks only after 200--290 tokens, nearly the whole case. Both AG News and Jev's tasks shrink the most, so how early
+a decision is settled does \emph{not} predict the saving.
+
+\subsection{E6: are small decision models over-confident?}
+\emph{Question (H4):} do small models keep their ranking quality but become over-confident? \emph{Metrics:}
+\term{calibration} asks whether confidence matches accuracy (of all answers given with 80\% confidence, about 80\%
+should be right). The \term{expected calibration error} (\term{ECE}) groups answers by confidence and averages the gap
+between confidence and accuracy (0 = perfect). \term{Temperature scaling} divides all scores by one number $T$, fitted
+on held-out data, which makes predictions less (or more) confident without changing which answer wins. \term{AUROC}
+measures how well the scores rank items, from 0.5 (random) to 1 (perfect), ignoring confidence. \emph{Result:} not as
+predicted: smaller models also rank worse, and one temperature removes most mis-calibration at every size (median ECE
+from 0.08--0.15 to 0.02--0.04).
+
+\subsection{E8 and E10: Shannon information (bits)}
+\emph{Question:} accuracy only looks at the top answer. How many bits does an input carry (E10), how many of them
+are about the answer, how much of that does each model extract, and does the large model know anything the small one
+does not (E8)? \emph{Metrics}
+(Shannon's information theory, all in \term{bits}; one bit is the information in one fair yes/no coin flip):
+\begin{itemize}
+\item \term{Entropy} $H(Y) = -\sum_y p(y)\log_2 p(y)$, with $p(y)$ the share of each answer: how much there is to know.
+A balanced yes/no task has 1 bit; four balanced options, 2 bits; BoolQ (62\% ``yes'') 0.96 bits.
+\item \term{Cross-entropy} $\text{CE} = $ average of $-\log_2 p(\text{correct answer})$ over the test items: the
+model's average ``surprise''. A model that always gives the right answer probability 0.9 has CE $= 0.15$ bits; one
+that gives it 0.5 has CE $= 1$ bit.
+\item \term{Conditional entropy} $H(Y\mid X)$: the uncertainty about the answer $Y$ that is left after reading the
+input $X$ (0 if the input fully determines the answer). \term{Shannon information} (mutual information)
+$I(X;Y) = H(Y) - H(Y\mid X)$: how many bits the input carries about the answer. Nobody knows $H(Y\mid X)$ exactly, but
+no model can beat it: every model's cross-entropy is at least $H(Y\mid X)$. So $H(Y) - \text{CE}$ of any model is a
+\emph{lower bound} on the Shannon information, and the best model gives the tightest bound.
+\item The \term{floor} $H_{\text{floor}}$: the cross-entropy of someone who ignores the input and uses only how often
+each answer occurred in training. It is almost equal to $H(Y)$ (within 0.05 bits).
+\item \term{Usable information} $I_{\mathcal V} = H_{\text{floor}} - \text{CE}$: how many bits about the answer the
+model actually extracts from the input (0 = nothing; $H_{\text{floor}}$ = certain and always right): the part of the
+Shannon information this model can use, called ``$\mathcal{V}$-information'' by Xu et al.\ (2020). Example: on BoolQ
+($H_{\text{floor}} = 0.96$) the model with CE $= 0.15$ above would have $I_{\mathcal V} = 0.81$ bits. Before computing CE we apply one temperature, fitted on half of the
+test items and applied to the other half and vice versa (\term{cross-fitting}), so no item is scored with a number
+fitted on itself. For prompted models we also remove a fixed preference for one answer word (e.g.\ always ``yes''),
+fitted the same way: this favours prompting.
+\item \term{Complementarity}: we combine two models' probabilities (multiplied, each raised to a fitted power, with one
+fitted bias per answer) and measure how many bits the combination gains over each model alone. If the large prompted
+model adds about 0 bits to a small decision model, the small model already knows everything about the answer that the
+large one knows.
+\item \term{Passage bits} (BoolQ): CE without the passage minus CE with it, same questions and model: how much a model
+uses the evidence. \term{Format bits}: $-\log_2$ of the probability a prompted model puts on the allowed answer words
+at all; 5 format bits means only 3\% of its probability is on an answer.
+\item \term{Entropy of the input} $H(X)$ (E10): the Shannon information of the inputs themselves, the average number
+of bits the shortest possible code needs to write one input down. The \term{code length} of a text under a language
+model is the sum, over its tokens, of $-\log_2$ of the probability the model gave that token (probability 1/2 costs
+1 bit, 1/1{,}000 about 10). Its average over a task's inputs can never be below $H(X)$ (\term{Gibbs' inequality}), so
+every model gives an \emph{upper bound}, and the best of our 13 models the tightest. We count only the input's own
+text, not the template (the same for every input), plus one token per field marking where it ends. All models code
+the same strings, with or without a document-start token before them, whichever is shorter (the choice costs one bit).
+\item \term{Strings of length $t$}: the same for only the first $t$ characters of the main text, in bits per
+character. Later characters are easier to guess from what came before, so the rate falls as $t$ grows; this is how
+Shannon (1951) estimated English at about 0.6--1.3 bits per character.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Shannon information of the inputs (E10) and answers (E8), in bits. Characters: average length of an input's
+own text. $H(X)\le$: its average code length under the best of our 13 models, an upper bound on the input entropy
+(90\% interval). $I(X;Y)\ge$: $H(Y)$ minus the cross-entropy of the most informative model (for Jev's tasks, given
+the question type).}
+\label{tab:shannon}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Task & Characters & $H(X)\le$ [90\%] & Bits/char & $H(Y)$ & $I(X;Y)\geq$ & Share of $H(Y)$\\
+\midrule
+IMDB & 1{,}078 & 969 [954, 984] & 0.90 & 1.00 & 0.80 & 80\%\\
+AG News & 237 & 217 [215, 219] & 0.92 & 2.00 & 1.68 & 84\%\\
+BoolQ & 603 & 297 [289, 305] & 0.49 & 0.96 & 0.58 & 61\%\\
+ANLI & 381 & 239 [236, 243] & 0.63 & 1.58 & 0.06 & 4\%\\
+Jev yes/no & 882 & 799 [789, 809] & 0.91 & 0.87 & 0.38 & 44\%\\
+Jev, all & 977 & 837 [830, 843] & 0.86 & 1.42 & 0.67 & 47\%\\
+\midrule
+BoolQ, no passage & 43 & 54 [54, 55] & 1.26 & 0.96 & 0.23 & 24\%\\
+MMLU & 446 & 272 [263, 280] & 0.61 & 2.00 & 1.15 & 57\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/fig7_entropy.pdf}
+\caption{E10, in bits per character (upper bounds). (a) Strings of length $t$: the first $t$ characters of the main
+text, coded by the best model (averaged over the inputs at least $t$ characters long). (b) Whole inputs against model
+size (dashed: Pythia; solid: Qwen2.5): larger models code the same texts in fewer bits, and the curves have not
+flattened.}
+\label{fig:entropy}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{Bits per decision (test items). Decision: usable information $I_{\mathcal V}$ of the best decision model
+(share of $H_{\text{floor}}$). Prompted: most informative prompted model, answer preference removed (negative: worse
+than ignoring the input). Last columns: bits that combining adds, between the smallest decision model of each family
+(Pythia-70M, Qwen2.5-0.5B) and the most informative prompted model.}
+\label{tab:bits}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Task & Family & $H(Y)$ & Decision & Prompted & Prompted adds & Decision adds\\
+ & & & & & to decision & to prompted\\
+\midrule
+IMDB & Pythia & 1.00 & 0.80 (80\%) & 0.75 & 0.27 & 0.01\\
+AG News & Pythia & 2.00 & 1.69 (84\%) & 1.12 & 0.01 & 0.50\\
+BoolQ & Pythia & 0.96 & 0.29 (31\%) & 0.09 & 0.07 & 0.03\\
+ANLI & Pythia & 1.58 & 0.08 (5\%) & 0.02 & 0.00 & 0.00\\
+Jev yes/no & Pythia & 0.87 & 0.19 (22\%) & $-$0.02 & 0.00 & 0.12\\
+Jev, all & Pythia & 1.42 & 0.44 (30\%) & $-$0.21 & 0.00 & 0.36\\
+BoolQ & Qwen2.5 & 0.96 & 0.52 (54\%) & 0.58 & 0.26 & 0.02\\
+Jev yes/no & Qwen2.5 & 0.87 & 0.39 (44\%) & 0.12 & 0.07 & 0.15\\
+Jev, all & Qwen2.5 & 1.42 & 0.72 (49\%) & 0.32 & 0.06 & 0.22\\
+\midrule
+BoolQ, no passage & Pythia & 0.96 & 0.03 (3\%) & 0.00 & 0.00 & 0.03\\
+MMLU & Pythia & 2.00 & 0.01 (0\%) & 0.01 & 0.00 & 0.00\\
+BoolQ, no passage & Qwen2.5 & 0.96 & 0.17 (18\%) & 0.23 & 0.20 & 0.00\\
+MMLU & Qwen2.5 & 2.00 & 0.71 (36\%) & 1.15 & 0.89 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\emph{Results} (Tables~\ref{tab:shannon} and~\ref{tab:bits}, Figure~\ref{fig:bitsctl}a). (0) \textbf{How much information there is.} \emph{In the input}
+(Table~\ref{tab:shannon}, Figure~\ref{fig:entropy}): coding an input takes the best model (Qwen2.5-14B; 7B for BoolQ
+without passage) from 54 bits (a question alone) to 969 bits (a movie review), 0.5--1.3 bits per character, close to
+Shannon's estimates for English. The first 8 characters cost 1.7--2.9 bits each, the first 1{,}024 only 0.5--0.9 each.
+Larger models need fewer bits (IMDB: 1.12 bits per character at Qwen2.5-0.5B, 0.90 at 14B) and have not stopped
+improving, so the true entropy is probably lower still. Qwen2.5-14B recalls 6\% of BoolQ's Wikipedia passages almost word
+for word, so BoolQ's bound may be too low; no other task shows this. \emph{In the answer:} at most 2
+bits. A general model must model all of an input's bits where a decision needs at most two; yet the input's bits
+do not set the saving (MMLU inputs carry about as many as BoolQ's, but only BoolQ shows one). \emph{About the
+answer:} the input carries at least 80--84\% of the answer's bits on IMDB and AG News, about half on BoolQ, MMLU and
+Jev's tasks, and a quarter on BoolQ without its passage. The most informative model is a decision model on IMDB, AG
+News, ANLI and Jev's tasks, and prompted Qwen2.5-14B on both BoolQ versions and MMLU, where stored facts help. On ANLI our models
+find only 0.06 of 1.58 bits, although its 75\% ceiling implies at least 0.52 (\term{Fano's inequality} links an error
+rate to the information it requires): all our models miss most of what the input holds. (1) Matching models on
+bits instead of accuracy gives the same picture (IMDB 14--58\x{}, AG News and Jev's full benchmark $>$265\x, Qwen2.5 BoolQ 1.3--4.8\x, MMLU at most
+1\x). (2) \textbf{The knowledge floor, seen directly.} On news topics and Jev's tasks the most informative prompted model
+adds almost nothing to even the smallest decision model (0.00--0.07 bits), while the decision model adds 0.12--0.50
+bits to it. On MMLU and BoolQ without passage the direction reverses: prompted Qwen2.5-14B adds 0.89 and 0.20 bits to
+the 0.5B decision model, which adds nothing back. IMDB and BoolQ lie in between (0.26--0.27 bits added to the smallest
+decision model, less to larger ones). (3) \textbf{Prompted base models barely read the evidence:} prompted Pythia gets
+at most 0.06 bits from BoolQ's passage (0.09 with five examples), decision models on the same weights up to 0.28.
+(4) Simpler explanations fail: removing the answer preference helps prompting much only on AG News (0.71 to 1.12 bits,
+below the 70M decision model's 1.59), and probability put on other words (format bits) does not affect accuracy.
+
+\subsection{E9: the two controls}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig4_bits_controls.pdf}
+\caption{(a) E8: bits per decision that combining adds, with 90\% intervals. (b) E9: accuracy of generative
+fine-tuning (whole language model) against the decision model built from the same base model; each dot is one
+model and task, and dots on the diagonal mean equal accuracy.}
+\label{fig:bitsctl}
+\end{figure}
+
+\textbf{Generative fine-tuning} (Figure~\ref{fig:bitsctl}b): the whole language model trained to write the answer
+word is as accurate as the decision model: within one point in 27 of 50 model--task pairs, better by more than a point
+in 17 (up to +10 points) and worse in 6 (by up to 8 points, mostly the smallest models on
+Jev's tasks). Counting all its parameters, its ratios stay close (AG News $>$168\x{} vs $>$265\x; IMDB 68\x{} vs 61\x;
+Qwen2.5 BoolQ 5.5\x{} vs 5.7\x). So the saving comes from \emph{training on the task}; giving up free text adds little.
+\textbf{Instruction-tuned prompting} (last column of Table~\ref{tab:results}) gives ratios about as large or larger
+(BoolQ 9.8\x{} vs 5.7\x{} at 0.5B; MMLU 0.38--1.2\x). Reading the first token is fair on Jev's tasks, where with five
+examples almost all its probability is on the answer words, but may understate the Instruct models on MMLU zero-shot,
+where they often start with other words.
+
+\subsection{E7: how deep does a decision go?}
+\emph{Question:} after how many blocks can a probe decide as well as the whole model, and how much more can the model be
+cut? \emph{Method:} a probe after \emph{every} block of every model (Figure~\ref{fig:depth}). \emph{Metrics:}
+\begin{itemize}
+\item \term{First sufficient layer} $l^*$: the first block whose probe is within one accuracy point of the last block's
+on validation \emph{and} passes a \term{non-inferiority test} on the test items: in the paired bootstrap, the 5th
+percentile of (accuracy at $l^*$ $-$ accuracy at the last block) must be above $-1$ point, so we are 95\% confident it
+is at most one point worse. $l^*/L$ is its share of the blocks.
+\item $d_{50}$ and $d_{90}$: the share of the depth at which the probe has 50\% and 90\% of the last block's gain over
+the floor: a description of the depth profile's shape.
+\item $\R_{\text{depth}}$ = size of the whole decision model / size of the model cut after $l^*$ (embedding + $l^*$
+blocks + $K$-way layer): the extra saving from cutting.
+\item \term{MDL} (minimum description length): imagine sending the 5{,}000 training answers to a friend who has the
+model's internal states but not the answers, in blocks of growing size; each block is coded with a probe trained on
+the blocks already sent, and costs $-\log_2$ of the probability that probe gave the true answers. Easy-to-learn
+decisions are cheap. \term{Compression} = cost without any model ($\log_2 K$ bits per answer) / this cost; 1 means
+nothing learnable.
+\item \term{Label efficiency}: probes retrained on 8, 16, \dots, 4{,}096 and all 5{,}000 examples (three random subsets
+each), to find how many labelled examples beat the best prompted model.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig5_depth.pdf}
+\caption{Probe accuracy after every block, against relative depth (0 = embedding only, 1 = all blocks), one line per
+model size (darker = larger). Dots: first sufficient layer $l^*$. Dotted line: floor.}
+\label{fig:depth}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{E7 results (sizes whose last-block probe clears the noise; medians over those sizes). Labels: training
+examples the largest such model's probe needs to match the most accurate prompted model, zero-/5-shot.
+$^\dagger$Prompted Pythia is at or below the floor, so matching it is easy.}
+\label{tab:depth}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Task & Family & Sizes & $l^*/L$ & $d_{50}$ / $d_{90}$ & $\R_{\text{depth}}$ (range) & MDL & Labels\\
+\midrule
+IMDB & Pythia & 8 & 0.49 & 0.04 / 0.31 & 1.82 (1.16--2.54) & 3.1\x{} & 13 / 14\\
+AG News & Pythia & 8 & 0.77 & 0.04 / 0.04 & 1.21 (1.00--1.61) & 3.9\x{} & $\le$8 / $\le$8\\
+BoolQ & Pythia & 4 & 0.38 & 0.18 / 0.32 & 2.42 (2.30--3.00) & 1.11\x{} & 566 / 1{,}033\\
+ANLI & Pythia & 1 & 0.44 & 0.22 / 0.34 & 2.15 & 1.09\x{} & 1{,}619 / 23$^\dagger$\\
+Jev yes/no & Pythia & 8 & 0.62 & 0.04 / 0.17 & 1.30 (1.00--2.54) & 1.20\x{} & 56 / 36$^\dagger$\\
+Jev, all & Pythia & 8 & 0.45 & 0.05 / 0.29 & 2.00 (1.16--2.54) & 1.27\x{} & 17 / 17$^\dagger$\\
+\midrule
+BoolQ & Qwen2.5 & 5 & 0.64 & 0.50 / 0.58 & 1.44 (1.38--1.55) & 1.67\x{} & 1{,}313 / $>$5{,}000\\
+BoolQ, no passage & Qwen2.5 & 2 & 0.65 & 0.56 / 0.62 & 1.49 (1.42--1.55) & 1.20\x{} & 863 / 4{,}640\\
+MMLU & Qwen2.5 & 5 & 0.78 & 0.64 / 0.69 & 1.25 (1.11--1.32) & 2.41\x{} & never\\
+Jev yes/no & Qwen2.5 & 5 & 0.75 & 0.07 / 0.60 & 1.27 (1.00--1.93) & 1.22\x{} & 9 / 107\\
+Jev, all & Qwen2.5 & 5 & 0.75 & 0.29 / 0.64 & 1.29 (1.03--1.38) & 1.51\x{} & 97 / 126\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Results} (Figure~\ref{fig:depth}, Table~\ref{tab:depth}). (1) \textbf{Two kinds of
+decision.} When the answer is in the input, a probe after the first block or two already has half of the final gain
+($d_{50}\approx0.04$ with Pythia on IMDB, AG News and Jev's tasks). When knowledge or comprehension is needed, the
+decision appears abruptly in the middle of the network ($d_{50}$ = 0.50 on BoolQ and 0.64 on MMLU with Qwen2.5). (2)
+\textbf{A further, modest saving:} $l^*$ lies at a median 0.50 of the blocks for Pythia and 0.70 for Qwen2.5; cutting
+there saves another 1.55\x{} and 1.35\x{} (median), up to 3\x. The best block is often a middle one, about one point
+better than the last. (3) The exact $l^*$ is noisy: chosen on validation alone it comes earlier but is then often worse
+on test, so the depth profiles are the robust result. (4) \textbf{Labels:} 8 examples suffice on AG News and 13 on IMDB
+(largest Pythia), hundreds to thousands on BoolQ, and no number of labels matches prompting on MMLU. The MDL
+compression agrees for the tasks with the answer in the input (3--4\x{} for AG News and IMDB, 1.1--1.7\x{} for BoolQ and
+Jev's tasks); MMLU's 2.4\x{} measures its easier auxiliary training questions, not the exam questions.
+
+
+\section{The big picture}
+\textbf{What we learned.} (1) When the evidence is in the input, a model of about 1B parameters trained for the
+decision matches prompted models of 15B or more; it needs few labels and could be cut after its middle blocks.
+(2) The saving does not come from the output layer (at most 1.15\x) nor from giving up free text (generative
+fine-tuning does as well): it comes from training on the task. The frozen general model usually already contains the
+decision; what it lacks is a way to produce it from a prompt. (3) When the decision needs stored facts, there is no
+saving: the facts take parameters either way, and the bits show the large model knows things the small one does not.
+(4) An input carries 54--969 bits on our tasks, an answer at most two; a general model must model all of them, but how
+many bits the input carries does not predict the saving.
+
+\textbf{The hypotheses, scored.} H0 (one ratio for all tasks): rejected, \R{} ranges from below 1 to above 265. H1 (the
+knowledge floor): supported. H2$'$ (the saving grows toward the ceiling): not within a ladder (Jev's full benchmark with
+Qwen2.5: 88\x{} at $u = 0.25$, 54\x{} at 0.5, 33\x{} at 0.75). H3 (early-settled tasks shrink most): not supported
+(E3). H4 (small models rank well but are over-confident): not supported (E6).
+
+\textbf{Limitations.} Two model families, eight tasks, one random draw of the data and one training run per setting;
+decision models above 1.4B (Pythia) and 1.5B (Qwen2.5) are probes only. Many ratios are lower bounds, because prompted
+Pythia never rises within 12B. MMLU's decision models learn from easier auxiliary questions, so part of their deficit
+may come from that mismatch (BoolQ without passage avoids it and points the same way). The input entropies are upper bounds, and
+BoolQ's may be too low. The Instruct control reads only the first token of the reply. Parameter count is a proxy for cost. Jev's benchmark answers come from a teacher model and
+contain noise, and Jev's accuracy is taken from published results.
+
+\section{Glossary}
+\label{sec:glossary}
+{\small
+\begin{multicols}{2}\raggedright
+\noindent\textit{Models.} \textbf{Parameters, size $N$}: The numbers a model learns in training, and how many there are (``1.4B'' = 1.4 billion). \textbf{Token, vocabulary}: A word piece; the fixed list of all word pieces a model knows. \textbf{Embedding}: The list of $d$ numbers that represents a token at the start of the model; $d$ is the width. \textbf{Block (layer)}: One of the $L$ processing steps of a transformer, applied one after the other. \textbf{Internal state}: The last token's $d$ numbers after a given block: what a probe reads. \textbf{Word-output layer}: The final table that scores every vocabulary word as the next word. \textbf{Softmax}: The function that turns scores into probabilities that add up to 1. \textbf{Base / Instruct model}: Pretrained only / further trained to follow instructions in a chat format. \textbf{General model}: A language model that can write any text; here used by prompting. \textbf{Decision model}: A model that only picks one of $K$ answers: a probe or a fine-tuned model with a $K$-way output layer.\par\smallskip
+\noindent\textit{Readouts and training.} \textbf{Template, answer words}: The fixed text that frames each question; the words whose probabilities are compared. \textbf{Zero-shot / 5-shot}: Prompting without / with five solved examples placed before the question. \textbf{Logistic regression, probe}: A weighted sum of the internal state per answer, then softmax; a probe is one trained on a frozen model. \textbf{Regularisation}: A penalty that keeps weights small, so a model does not memorise its training set. \textbf{Learning rate, epoch}: The step size of training; one pass through the training set. \textbf{LP-FT}: Fine-tuning that starts the new output layer from a trained probe, then trains all weights. \textbf{Best decision model}: For each size, the probe or fine-tuned model that is more accurate on validation. \textbf{Generative fine-tuning}: Training the whole language model to write the answer word (control).\par\smallskip
+\noindent\textit{Data.} \textbf{Training / validation / test set}: Examples to learn from / to choose settings / to score every model. \textbf{Floor, ceiling, room, $u$}: Accuracy of always giving the most common answer; best reachable accuracy; the distance between them; the share of it a model covers. \textbf{Answer in the input / stored facts}: Whether the answer can be read from the text, or needs facts held in the model.\par\smallskip
+\noindent\textit{Ratios and statistics.} \textbf{Accuracy, standard error}: Share answered correctly; its typical noise, $\sqrt{a(1-a)/n}$. \textbf{Shrink ratio \R}: Prompted size / decision size at equal accuracy; ``$>$'' marks a lower bound. \textbf{Decade}: A factor of 10 (log scale). \textbf{Isotonic regression}: Smoothing a curve so it never goes down. \textbf{Conservative ratio}: The smaller of the ratios against zero- and 5-shot prompting. \textbf{S-curve, $m$, $s$, $\Delta$, $\delta$}: Fitted accuracy-versus-size curve; half-way log-size; steepness; saving in decades half-way up; its change toward the ceiling. \textbf{Paired bootstrap, interval}: Redrawing the same test items for all models to get the middle 90\% of possible results. \textbf{$\R_{\text{head}}$, $\R_{\text{infer}}$, $\R_{\text{adapt}}$}: Parts of \R{} due to the output layer, to prompting versus probing, and to probing versus fine-tuning. \textbf{Knowledge floor}: A decision that needs stored facts needs the parameters that hold them; labels cannot supply facts. \textbf{Effective size}: The size at which a model family reaches a given accuracy (used for Jev). \textbf{$h_{90}$}: Tokens of the text after which 90\% of a model's decisions no longer change. \textbf{Calibration, ECE, temperature}: Whether confidence matches accuracy; the average gap between them; one number that rescales confidence. \textbf{AUROC}: How well scores rank items, from 0.5 (random) to 1 (perfect).\par\smallskip
+\noindent\textit{Shannon information (bits).} \textbf{Bit, entropy $H(Y)$}: The information in one fair coin flip; how much there is to know about the answer. \textbf{Cross-entropy (CE)}: Average $-\log_2$ of the probability given to the correct answer. \textbf{Conditional entropy $H(Y\mid X)$}: The uncertainty about the answer left after reading the input. \textbf{Shannon information $I(X;Y)$}: $H(Y) - H(Y\mid X)$: the bits the input carries about the answer; $H(Y) - \text{CE}$ of any model is a lower bound. \textbf{$H_{\text{floor}}$, usable information $I_{\mathcal V}$}: CE of guessing from training answer frequencies; $I_{\mathcal V} = H_{\text{floor}} - \text{CE}$, the part of the Shannon information a model extracts. \textbf{Cross-fitting}: Fitting a correction on one half of the items and applying it to the other half, and vice versa. \textbf{Complementarity}: Bits gained by combining two models' probabilities, over each one alone. \textbf{Passage bits, format bits}: CE without minus with the BoolQ passage; $-\log_2$ of the probability on allowed answer words. \textbf{Code length}: Bits needed to write a text down with a model's probabilities: the sum of $-\log_2 p$ over its tokens. \textbf{Input entropy $H(X)$}: The Shannon information of the inputs; every model's average code length is an upper bound on it (Gibbs' inequality). \textbf{Strings of length $t$, bits/char}: The first $t$ characters of a text; code length divided by the number of characters. \textbf{Fano's inequality}: Links an error rate to the least information a model must have to reach it.\par\smallskip
+\noindent\textit{Depth.} \textbf{First sufficient layer $l^*$}: First block whose probe is at most one point worse than the last, confirmed by a non-inferiority test. \textbf{Non-inferiority test}: A test that something is at most a margin worse (here one point), with 95\% confidence. \textbf{$d_{50}$, $d_{90}$}: Share of the depth at which the probe has 50\% / 90\% of its final gain over the floor. \textbf{$\R_{\text{depth}}$}: Extra saving from cutting the decision model after $l^*$. \textbf{MDL, compression}: Code length of the training answers sent with a probe that learns as it goes; its saving over a uniform code. \textbf{Label efficiency}: Accuracy as a function of the number of labelled training examples.\par\smallskip
+\end{multicols}}
+
+\paragraph{AI use.} Claude (Anthropic) assisted with writing and running the experiment code, operating the cluster
+jobs, the analysis and drafting this guide, under the author's direction. The author is responsible for checking every
+claim and result. References are in the paper; code, logs and numbers in the project folder \texttt{JEV\_shrinkage}.
+\end{document}

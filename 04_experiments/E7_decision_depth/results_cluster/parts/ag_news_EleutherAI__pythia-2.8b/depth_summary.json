@@ -1,0 +1,42 @@
+{
+ "ladder": "pythia",
+ "task": "ag_news",
+ "model": "EleutherAI/pythia-2.8b",
+ "params_total": 2775208960,
+ "params_input_embedding": 128778240,
+ "params_unembedding": 128778240,
+ "tied": false,
+ "d_model": 2560,
+ "params_backbone": 2646430720,
+ "n_blocks": 32,
+ "delta": 0.01,
+ "h_floor_bits": 1.9997071346985402,
+ "lstar_val": 20,
+ "lstar_val_frac": 0.625,
+ "lstar_val_test_diff": 0.001,
+ "lstar_val_test_lo": -0.006524999999999999,
+ "lstar_val_passes": true,
+ "lstar_val_tried": [
+  [
+   18,
+   false
+  ],
+  [
+   20,
+   true
+  ]
+ ],
+ "lstar_seq": 24,
+ "lstar_seq_frac": 0.75,
+ "best_layer": 28,
+ "best_layer_frac": 0.875,
+ "acc_last": 0.897,
+ "acc_lstar": 0.898,
+ "acc_best": 0.906,
+ "val_acc_last": 0.916,
+ "size_full": 2646440964,
+ "size_lstar": 1702321284,
+ "size_best": 2331734404,
+ "R_depth": 1.5546072230158405,
+ "R_depth_seq": 1.3120497924073278
+}

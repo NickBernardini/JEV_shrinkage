@@ -1,0 +1,10 @@
+n_tokens,disagreement,accuracy,_part
+0,0.478,0.535,imdb_prompt
+4,0.442,0.565,imdb_prompt
+8,0.4,0.609,imdb_prompt
+16,0.334,0.667,imdb_prompt
+32,0.219,0.77,imdb_prompt
+64,0.139,0.838,imdb_prompt
+128,0.082,0.883,imdb_prompt
+256,0.038,0.905,imdb_prompt
+384,0.0,0.923,imdb_prompt

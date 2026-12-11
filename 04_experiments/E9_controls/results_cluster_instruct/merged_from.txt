@@ -1,0 +1,10 @@
+boolq_chat
+boolq_chat_k5
+boolq_closed_chat
+boolq_closed_chat_k5
+mmlu_chat
+mmlu_chat_k5
+typed_all_chat
+typed_all_chat_k5
+typed_noul_chat
+typed_noul_chat_k5

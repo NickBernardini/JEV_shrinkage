@@ -1,0 +1,2 @@
+task,family,model,h90_tokens,gamma,median_field_tokens,full_accuracy,n_test,timestamp
+boolq,finetune,/home/nickb9/orcd/pool/ckpt/boolq/EleutherAI__pythia-1.4b,67.63386625441086,0.8874386179350263,108.0,0.761,1000,2026-11-22 11:57:51

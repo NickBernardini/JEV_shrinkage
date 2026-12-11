@@ -1,0 +1,15 @@
+boolq_base
+boolq_closed_base
+boolq_closed_ft
+boolq_closed_k5
+boolq_ft
+boolq_k5
+mmlu_base
+mmlu_ft
+mmlu_k5
+typed_all_base
+typed_all_ft
+typed_all_k5
+typed_noul_base
+typed_noul_ft
+typed_noul_k5

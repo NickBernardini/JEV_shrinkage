@@ -1,0 +1,77 @@
+% Results: the study in bits (E8). Numbers from 04_experiments/E8_information/results_{pythia,qwen}/summary.md
+% (run 2026-11-24 on E1's saved predictions); figure from 04_experiments/E8_information/make_figures.py.
+\subsection{The same results in bits}
+\label{sec:res-bits}
+Table~\ref{tab:bits} measures every task in bits per decision (Section~\ref{sec:bits}). The first column is how much
+there is to know: one bit for a balanced yes/no question, two bits for four balanced options. The next columns say
+how much of it each kind of model extracts from the input. Three findings stand out.
+
+\textbf{The ratios do not depend on the yardstick.} Matching models on bits instead of accuracy, with the same noise
+safeguards and against the better of zero- and 5-shot prompting, gives the same picture as Table~\ref{tab:results}:
+14--58\x{} on IMDB and more than 265\x{} on AG News and Jev's full benchmark with Pythia, 1.3--4.8\x{} on BoolQ with
+Qwen2.5, and at most 1\x{} on MMLU.
+
+\textbf{The knowledge floor, measured directly.} If a small decision model really knows everything a large prompted
+model knows about the answer, adding the large model's opinion to the small model's should not help. We pooled the
+two models' probabilities (Section~\ref{sec:bits}) and measured what each adds to the other
+(Figure~\ref{fig:complement}). When the answer is in the input, the most informative prompted model adds about
+\emph{zero} bits to even the smallest decision model (0.00--0.01 bits on AG News and both versions of Jev's benchmark
+with Pythia), while the decision model adds 0.12--0.50 bits to the prompted one. When the answer must come from
+stored facts the direction reverses: prompted Qwen2.5-14B adds 0.89 bits on MMLU and 0.20 bits on BoolQ without its
+passage to the 0.5B decision model, which adds nothing back. IMDB lies in between: the prompted model's general
+knowledge of language adds 0.27 bits to the 70M decision model, but only 0.05 bits to the 410M one.
+
+\textbf{Prompted base models barely read the evidence.} On BoolQ we can measure how many bits come from the passage:
+the cross-entropy without the passage minus the cross-entropy with it, for the same questions and the same model.
+Prompted Pythia gets at most 0.06 bits from the passage (0.09 with five examples), while decision models built from
+the \emph{same weights} get up to 0.28 bits, and prompted Qwen2.5 up to 0.46. The weights hold what is needed to read
+the passage; prompting does not make the base model use it. This is the task-inference cost of
+Section~\ref{sec:method} seen from another angle.
+
+Two further checks rule out simpler explanations. A fixed preference for one answer word (such as always saying
+``yes'') explains little of the prompted models' deficit: removing it, with numbers fitted on labelled data, lifts
+prompting substantially only on AG News (Pythia, 0.71 to 1.12 bits, still below the 70M decision model's 1.59). And
+although base models spread most of their probability over words that are not answers at all (the largest Pythia puts
+on average only 3\% of it on ``positive'' or ``negative'' after an IMDB review, 6\% on the four AG News topics), our
+accuracies already ignore that waste, because we rank only the allowed answer words; a deployed free-text system
+would pay it on top.
+
+\begin{table}[t]
+\centering\small
+\caption{Bits per decision on the test items. $H(Y)$: what there is to know. Decision model: usable information of
+the best decision model (share of the floor $H_{\text{floor}}$ in brackets). Prompted: the most informative prompted
+model after removing a fixed preference for one answer. Last two columns: bits that pooling adds, for the smallest
+decision model of the family (70M Pythia, 0.5B Qwen2.5) and the most informative prompted model. Negative values:
+less informative than the answer frequencies of each question type.}
+\label{tab:bits}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Task & Family & $H(Y)$ & Decision model & Prompted & Prompted adds & Decision adds\\
+ & & & & & to decision & to prompted\\
+\midrule
+IMDB & Pythia & 1.00 & 0.80 (80\%) & 0.75 & 0.27 & 0.01\\
+AG News & Pythia & 2.00 & 1.69 (84\%) & 1.12 & 0.01 & 0.50\\
+BoolQ & Pythia & 0.96 & 0.29 (31\%) & 0.09 & 0.08 & 0.03\\
+ANLI & Pythia & 1.58 & 0.08 (5\%) & 0.02 & 0.00 & 0.00\\
+Jev yes/no & Pythia & 0.87 & 0.19 (22\%) & $-$0.02 & 0.00 & 0.12\\
+Jev, all & Pythia & 1.42 & 0.44 (30\%) & $-$0.21 & 0.00 & 0.36\\
+BoolQ & Qwen2.5 & 0.96 & 0.52 (54\%) & 0.58 & 0.26 & 0.02\\
+Jev yes/no & Qwen2.5 & 0.87 & 0.39 (44\%) & 0.12 & 0.07 & 0.15\\
+Jev, all & Qwen2.5 & 1.42 & 0.72 (49\%) & 0.32 & 0.06 & 0.22\\
+\midrule
+BoolQ, no passage & Pythia & 0.96 & 0.03 (3\%) & 0.00 & 0.00 & 0.03\\
+MMLU & Pythia & 2.00 & 0.01 (0\%) & 0.01 & 0.00 & 0.00\\
+BoolQ, no passage & Qwen2.5 & 0.96 & 0.17 (18\%) & 0.23 & 0.20 & 0.00\\
+MMLU & Qwen2.5 & 2.00 & 0.71 (36\%) & 1.15 & 0.89 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/e8_fig_complement.pdf}
+\caption{What pooling adds. For each task and family, the bits per decision that the most informative prompted model
+adds to the smallest decision model (orange) and the reverse (blue), with 90\% paired-bootstrap intervals. Above the
+line the answer is in the input; below it, it must come from stored facts.}
+\label{fig:complement}
+\end{figure}

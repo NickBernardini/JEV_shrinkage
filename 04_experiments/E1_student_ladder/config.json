@@ -1,0 +1,134 @@
+{
+  "_about": "Settings shared by every E1/E2/E3/E6 script. Change them here, never inside the scripts, and log the change in 05_process/LAB_LOG.md.",
+  "ladders": {
+    "pythia": [
+      "EleutherAI/pythia-70m",
+      "EleutherAI/pythia-160m",
+      "EleutherAI/pythia-410m",
+      "EleutherAI/pythia-1b",
+      "EleutherAI/pythia-1.4b",
+      "EleutherAI/pythia-2.8b",
+      "EleutherAI/pythia-6.9b",
+      "EleutherAI/pythia-12b"
+    ],
+    "qwen25": [
+      "Qwen/Qwen2.5-0.5B",
+      "Qwen/Qwen2.5-1.5B",
+      "Qwen/Qwen2.5-3B",
+      "Qwen/Qwen2.5-7B",
+      "Qwen/Qwen2.5-14B"
+    ]
+  },
+  "finetune_models": {
+    "pythia": [
+      "EleutherAI/pythia-70m",
+      "EleutherAI/pythia-160m",
+      "EleutherAI/pythia-410m",
+      "EleutherAI/pythia-1b",
+      "EleutherAI/pythia-1.4b"
+    ],
+    "qwen25": [
+      "Qwen/Qwen2.5-0.5B",
+      "Qwen/Qwen2.5-1.5B"
+    ]
+  },
+  "tasks": {
+    "tier1": [
+      "imdb",
+      "ag_news",
+      "boolq",
+      "boolq_closed"
+    ],
+    "tier2": [
+      "anli",
+      "mmlu"
+    ],
+    "vendor": [
+      "typed_noul"
+    ]
+  },
+  "n_train": 5000,
+  "n_val": 1000,
+  "n_test": 2000,
+  "seed": 0,
+  "max_field_tokens": 384,
+  "max_length": 640,
+  "shots": [
+    0,
+    5
+  ],
+  "probe_layer_fracs": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "finetune": {
+    "epochs": 3,
+    "batch_size": 16,
+    "lr_grid": {
+      "below_200M": [
+        2.7e-06,
+        5.5e-06,
+        1.1e-05
+      ],
+      "below_600M": [
+        2.1e-06,
+        4.1e-06,
+        8.2e-06
+      ],
+      "above_600M": [
+        1e-06,
+        2.1e-06,
+        4.1e-06
+      ]
+    },
+    "lora_lr_grid": {
+      "below_200M": [
+        0.0003,
+        0.001
+      ],
+      "below_600M": [
+        0.0002,
+        0.0006
+      ],
+      "above_600M": [
+        0.0001,
+        0.0003
+      ]
+    },
+    "lp_init": true,
+    "_about": "LP-FT (Kumar et al. 2022): the head starts from a linear probe on the frozen features, then the whole model is trained for 3 epochs. Chosen on 2026-11-21 by cluster/ft_diag.sbatch and the rule in cluster/pick_recipe.py (best mean validation accuracy over Pythia-70M/160M x typed_noul/IMDB: 0.817, against 0.815 for a random head trained 3 epochs and 0.773 for 1-epoch LP-FT); learning rates = three values a factor 2 apart around 5.5e-6 x 768/d_model. The 1-epoch recipe used on the Mac ended below its own starting point on noisy labels. See LAB_LOG 2026-11-21 21:55."
+  },
+  "ceilings": {
+    "_about": "Upper end of each size curve (fraction correct). The analysis uses max(this value, best accuracy observed + 0.005). Sources in 03_data/DATA_SOURCES.md.",
+    "imdb": 0.97,
+    "ag_news": 0.93,
+    "boolq": 0.912,
+    "boolq_closed": 0.0,
+    "anli": 0.75,
+    "mmlu": 0.92,
+    "typed_noul": 0.84,
+    "typed_all": 0.83
+  },
+  "jev_reference": {
+    "_about": "Jev 1.13's accuracy on each task, used only to read off its effective size on our curves (never its real size). IMDB, AG News, BoolQ, ANLI, MMLU: round 1, full test sets (results/tables/scores_test.csv). typed_all: 0.727 on the 2,000 typed-decisions test decisions; typed_noul: 0.775 on its yes/no questions (dataset card).",
+    "imdb": 0.965,
+    "ag_news": 0.885,
+    "boolq": 0.912,
+    "anli": 0.74,
+    "mmlu": 0.918,
+    "typed_all": 0.727,
+    "typed_noul": 0.775
+  },
+  "horizon_lengths": [
+    0,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ]
+}

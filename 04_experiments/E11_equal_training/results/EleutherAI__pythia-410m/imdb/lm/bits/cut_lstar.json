@@ -1,0 +1,124 @@
+{
+ "ckpt": "EleutherAI/pythia-410m",
+ "task": "imdb",
+ "side": "lm",
+ "variant": "cut_lstar",
+ "spec": {
+  "cut": 13
+ },
+ "view": "trained LM",
+ "rows": [
+  {
+   "task": "imdb",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 2619.869679994006,
+   "bits_per_char": 2.4259961941393593
+  },
+  {
+   "task": "imdb",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 2642.6294856714944,
+   "bits_per_char": 2.4470717470092502
+  },
+  {
+   "task": "ag_news",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 593.0022468142846,
+   "bits_per_char": 2.5339810563810126
+  },
+  {
+   "task": "ag_news",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 594.3873998186151,
+   "bits_per_char": 2.5399000077711955
+  },
+  {
+   "task": "boolq",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 1321.208552790337,
+   "bits_per_char": 2.2395832639025266
+  },
+  {
+   "task": "boolq",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 1323.4991994160525,
+   "bits_per_char": 2.2434661435853993
+  },
+  {
+   "task": "boolq_closed",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 129.2339041759967,
+   "bits_per_char": 3.0365109063909004
+  },
+  {
+   "task": "boolq_closed",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 128.04482408175943,
+   "bits_per_char": 3.008571994402242
+  },
+  {
+   "task": "anli",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 892.113999567692,
+   "bits_per_char": 2.3411993165403278
+  },
+  {
+   "task": "anli",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 897.0514211245018,
+   "bits_per_char": 2.354156727790321
+  },
+  {
+   "task": "mmlu",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 1027.0342719903501,
+   "bits_per_char": 2.049048375460821
+  },
+  {
+   "task": "mmlu",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 1026.7059644919977,
+   "bits_per_char": 2.0483933652391597
+  },
+  {
+   "task": "typed_noul",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 2843.3410004252482,
+   "bits_per_char": 3.0890435221793973
+  },
+  {
+   "task": "typed_noul",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 2872.588868829078,
+   "bits_per_char": 3.120818795851072
+  },
+  {
+   "task": "typed_all",
+   "start": "eos",
+   "n": 200,
+   "bits_per_input": 2945.7938017392603,
+   "bits_per_char": 2.8922439058229483
+  },
+  {
+   "task": "typed_all",
+   "start": "none",
+   "n": 200,
+   "bits_per_input": 2978.677412613564,
+   "bits_per_char": 2.9245297443960707
+  }
+ ]
+}

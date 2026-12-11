@@ -1,0 +1,50 @@
+{
+ "ladder": "pythia",
+ "task": "typed_noul",
+ "model": "EleutherAI/pythia-6.9b",
+ "params_total": 6857302016,
+ "params_input_embedding": 206569472,
+ "params_unembedding": 206569472,
+ "tied": false,
+ "d_model": 4096,
+ "params_backbone": 6650732544,
+ "n_blocks": 32,
+ "delta": 0.01,
+ "h_floor_bits": 0.8771936017336823,
+ "lstar_val": 12,
+ "lstar_val_frac": 0.375,
+ "lstar_val_test_diff": 0.02,
+ "lstar_val_test_lo": -0.006666666666666667,
+ "lstar_val_passes": true,
+ "lstar_val_tried": [
+  [
+   4,
+   false
+  ],
+  [
+   6,
+   false
+  ],
+  [
+   10,
+   false
+  ],
+  [
+   12,
+   true
+  ]
+ ],
+ "lstar_seq": 32,
+ "lstar_seq_frac": 1.0,
+ "best_layer": 19,
+ "best_layer_frac": 0.59375,
+ "acc_last": 0.7716666666666666,
+ "acc_lstar": 0.7916666666666666,
+ "acc_best": 0.7883333333333333,
+ "val_acc_last": 0.7679738562091504,
+ "size_full": 6650740738,
+ "size_lstar": 2623138818,
+ "size_best": 4032799490,
+ "R_depth": 2.535413182238989,
+ "R_depth_seq": 1.0
+}

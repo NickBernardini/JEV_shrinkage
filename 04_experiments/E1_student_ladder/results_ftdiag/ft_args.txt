@@ -1,0 +1,1 @@
+--epochs 3 --grid 04_experiments/E1_student_ladder/results_ftdiag/recipe.json

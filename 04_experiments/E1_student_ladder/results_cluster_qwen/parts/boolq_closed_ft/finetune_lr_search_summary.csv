@@ -1,0 +1,7 @@
+task,model,lr,val_accuracy,minutes,lora_r,seed,lp_init,val_accuracy_before,timestamp
+boolq_closed,Qwen/Qwen2.5-0.5B,2.1e-06,0.59,1.7031731923421225,0,0,True,0.591,2026-11-22 05:00:07
+boolq_closed,Qwen/Qwen2.5-0.5B,4.1e-06,0.598,1.700503440697988,0,0,True,0.591,2026-11-22 05:01:59
+boolq_closed,Qwen/Qwen2.5-0.5B,8.2e-06,0.619,1.7010956406593323,0,0,True,0.591,2026-11-22 05:03:51
+boolq_closed,Qwen/Qwen2.5-1.5B,1e-06,0.647,4.7737600922584535,0,0,True,0.613,2026-11-22 05:09:25
+boolq_closed,Qwen/Qwen2.5-1.5B,2.1e-06,0.647,4.773461524645487,0,0,True,0.613,2026-11-22 05:14:38
+boolq_closed,Qwen/Qwen2.5-1.5B,4.1e-06,0.671,4.775040411949158,0,0,True,0.613,2026-11-22 05:19:35

@@ -1,0 +1,4 @@
+task,model,lr,val_accuracy,minutes,lora_r,seed,timestamp
+typed_noul,EleutherAI/pythia-70m,5e-05,0.5966666666666667,1.455310599009196,0,0,2026-11-21 19:16:00
+typed_noul,EleutherAI/pythia-70m,0.0001,0.6833333333333333,1.5164645473162333,0,0,2026-11-21 19:17:35
+typed_noul,EleutherAI/pythia-160m,5e-05,0.5966666666666667,5.686972117424011,0,0,2026-11-21 19:23:39

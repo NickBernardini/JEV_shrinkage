@@ -1,0 +1,2 @@
+task,family,model,h90_tokens,gamma,median_field_tokens,full_accuracy,n_test,timestamp
+ag_news,finetune,/home/nickb9/orcd/pool/ckpt/ag_news/EleutherAI__pythia-1.4b,16.697316069599914,1.3412746537855047,51.0,0.92,1000,2026-11-22 11:54:39

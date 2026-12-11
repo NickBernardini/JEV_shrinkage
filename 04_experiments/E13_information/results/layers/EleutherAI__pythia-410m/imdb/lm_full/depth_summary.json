@@ -1,0 +1,36 @@
+{
+ "ckpt": "EleutherAI/pythia-410m",
+ "task": "imdb",
+ "model": "lm_full",
+ "n_blocks": 24,
+ "delta": 0.01,
+ "h_floor_bits": 0.9997657763887844,
+ "lstar_val": 14,
+ "lstar_val_frac": 0.5833333333333334,
+ "lstar_val_test_diff": -0.001,
+ "lstar_val_test_lo": -0.006,
+ "lstar_val_passes": true,
+ "lstar_val_tried": [
+  [
+   13,
+   false
+  ],
+  [
+   14,
+   true
+  ]
+ ],
+ "lstar_seq": 14,
+ "lstar_seq_frac": 0.5833333333333334,
+ "best_layer": 14,
+ "best_layer_frac": 0.5833333333333334,
+ "acc_last": 0.9285,
+ "acc_lstar": 0.9275,
+ "acc_best": 0.9275,
+ "val_acc_last": 0.934,
+ "size_full": 24,
+ "size_lstar": 14,
+ "size_best": 14,
+ "R_depth": 1.7142857142857142,
+ "R_depth_seq": 1.7142857142857142
+}

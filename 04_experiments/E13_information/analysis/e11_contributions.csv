@@ -1,0 +1,106 @@
+ckpt,task,modification,acc_a,acc_b,diff,diff_lo,diff_hi,size_a,size_b,size_factor,note
+Pythia-1.4B,typed_all,output layer: DM full vs LM full,0.7285,0.698,0.0305,0.017,0.044,1311635461,1414647808,1.0785373299693062,"a = DM, b = LM"
+Pythia-410M,boolq,output layer: DM full vs LM full,0.7525,0.734,0.0185,0.004,0.0335,353827845,405334016,1.145568450103185,"a = DM, b = LM"
+Pythia-410M,boolq,depth (cut_q1) on the DM: cut vs full,0.66,0.7525,-0.0925,-0.111025,-0.074,127095813,353827845,2.783945722901194,
+Pythia-410M,boolq,depth (cut_q1) on the LM: cut vs full,0.675,0.734,-0.059,-0.078,-0.0395,178601984,405334016,2.26948215760022,
+Pythia-410M,boolq,DM cut vs LM cut (cut_q1),0.66,0.675,-0.015,-0.031,0.001,127095813,178601984,1.405254664054118,same blocks; LM keeps its output layer
+Pythia-410M,boolq,depth (cut_half) on the DM: cut vs full,0.7465,0.7525,-0.006,-0.02,0.0085,202673157,353827845,1.7458051684663896,
+Pythia-410M,boolq,depth (cut_half) on the LM: cut vs full,0.722,0.734,-0.012,-0.027,0.003,254179328,405334016,1.5946773452796288,
+Pythia-410M,boolq,DM cut vs LM cut (cut_half),0.7465,0.722,0.0245,0.0105,0.0385,202673157,254179328,1.2541341525557823,same blocks; LM keeps its output layer
+Pythia-410M,boolq,depth (cut_lstar) on the DM: cut vs full,0.658,0.7525,-0.0945,-0.113,-0.075,101903365,353827845,3.472190000791436,
+Pythia-410M,boolq,depth (cut_lstar) on the LM: cut vs full,0.6595,0.734,-0.0745,-0.095,-0.0545,153409536,405334016,2.64216962366668,
+Pythia-410M,boolq,DM cut vs LM cut (cut_lstar),0.658,0.6595,-0.0015,-0.019,0.016,101903365,153409536,1.5054413168789862,same blocks; LM keeps its output layer
+Pythia-410M,boolq,depth (cut_q3) on the DM: cut vs full,0.7565,0.7525,0.004,-0.009,0.017,278250501,353827845,1.2716162009713685,
+Pythia-410M,boolq,depth (cut_q3) on the LM: cut vs full,0.7415,0.734,0.0075,-0.0055,0.0205,329756672,405334016,1.2291912504502713,
+Pythia-410M,boolq,DM cut vs LM cut (cut_q3),0.7565,0.7415,0.015,0.001,0.0285,278250501,329756672,1.1851071995015023,same blocks; LM keeps its output layer
+Pythia-410M,boolq,pooling: mean vs last token (DM),0.698,0.7525,-0.0545,-0.0705,-0.038,353827845,353827845,1.0,
+Pythia-410M,boolq,input table trimmed (DM),0.7545,0.7525,0.002,-0.0105,0.014024999999999977,331021317,353827845,1.0688974601596428,
+Pythia-410M,boolq,input table trimmed (LM),0.746,0.734,0.012,0.0,0.025,382527488,405334016,1.059620625224193,
+Pythia-410M,boolq,DM trimmed vs LM trimmed,0.7545,0.746,0.0085,-0.005,0.021,331021317,382527488,1.1555977465946703,
+Pythia-410M,imdb,output layer: DM full vs LM full,0.927,0.9285,-0.0015,-0.009,0.0055,353827845,405334016,1.145568450103185,"a = DM, b = LM"
+Pythia-410M,imdb,depth (cut_q1) on the DM: cut vs full,0.892,0.927,-0.035,-0.046,-0.0245,127095813,353827845,2.783945722901194,
+Pythia-410M,imdb,depth (cut_q1) on the LM: cut vs full,0.8905,0.9285,-0.038,-0.0495,-0.0265,178601984,405334016,2.26948215760022,
+Pythia-410M,imdb,DM cut vs LM cut (cut_q1),0.892,0.8905,0.0015,-0.008,0.0105,127095813,178601984,1.405254664054118,same blocks; LM keeps its output layer
+Pythia-410M,imdb,depth (cut_half) on the DM: cut vs full,0.926,0.927,-0.001,-0.0085,0.007,202673157,353827845,1.7458051684663896,
+Pythia-410M,imdb,depth (cut_half) on the LM: cut vs full,0.9265,0.9285,-0.002,-0.009,0.0045,254179328,405334016,1.5946773452796288,
+Pythia-410M,imdb,DM cut vs LM cut (cut_half),0.926,0.9265,-0.0005,-0.008,0.007,202673157,254179328,1.2541341525557823,same blocks; LM keeps its output layer
+Pythia-410M,imdb,depth (cut_lstar) on the DM: cut vs full,0.9235,0.927,-0.0035,-0.0105,0.004,215269381,353827845,1.6436515186523437,
+Pythia-410M,imdb,depth (cut_lstar) on the LM: cut vs full,0.9265,0.9285,-0.002,-0.009,0.005,266775552,405334016,1.5193821658740303,
+Pythia-410M,imdb,DM cut vs LM cut (cut_lstar),0.9235,0.9265,-0.003,-0.0105,0.005,215269381,266775552,1.2392638040799682,same blocks; LM keeps its output layer
+Pythia-410M,imdb,depth (cut_q3) on the DM: cut vs full,0.9285,0.927,0.0015,-0.0045,0.008,278250501,353827845,1.2716162009713685,
+Pythia-410M,imdb,depth (cut_q3) on the LM: cut vs full,0.919,0.9285,-0.0095,-0.0165,-0.003,329756672,405334016,1.2291912504502713,
+Pythia-410M,imdb,DM cut vs LM cut (cut_q3),0.9285,0.919,0.0095,0.0024750000000000015,0.017,278250501,329756672,1.1851071995015023,same blocks; LM keeps its output layer
+Pythia-410M,imdb,pooling: mean vs last token (DM),0.9245,0.927,-0.0025,-0.01,0.005,353827845,353827845,1.0,
+Pythia-410M,imdb,input table trimmed (DM),0.928,0.927,0.001,-0.006,0.008,330360837,353827845,1.0710344731327823,
+Pythia-410M,imdb,input table trimmed (LM),0.918,0.9285,-0.0105,-0.018,-0.0035,381867008,405334016,1.0614533528908578,
+Pythia-410M,imdb,DM trimmed vs LM trimmed,0.928,0.918,0.01,0.0025,0.017524999999999978,330360837,381867008,1.1559088282610206,
+Pythia-410M,typed_all,output layer: DM full vs LM full,0.736,0.7295,0.0065,-0.006,0.02,353827845,405334016,1.145568450103185,"a = DM, b = LM"
+Pythia-410M,typed_all,depth (cut_q1) on the DM: cut vs full,0.6005,0.736,-0.1355,-0.152,-0.119,127095813,353827845,2.783945722901194,
+Pythia-410M,typed_all,depth (cut_q1) on the LM: cut vs full,0.578,0.7295,-0.1515,-0.169,-0.133,178601984,405334016,2.26948215760022,
+Pythia-410M,typed_all,DM cut vs LM cut (cut_q1),0.6005,0.578,0.0225,0.007475000000000001,0.036524999999999974,127095813,178601984,1.405254664054118,same blocks; LM keeps its output layer
+Pythia-410M,typed_all,depth (cut_half) on the DM: cut vs full,0.6905,0.736,-0.0455,-0.0585,-0.0325,202673157,353827845,1.7458051684663896,
+Pythia-410M,typed_all,depth (cut_half) on the LM: cut vs full,0.721,0.7295,-0.0085,-0.022,0.0055,254179328,405334016,1.5946773452796288,
+Pythia-410M,typed_all,DM cut vs LM cut (cut_half),0.6905,0.721,-0.0305,-0.043,-0.0185,202673157,254179328,1.2541341525557823,same blocks; LM keeps its output layer
+Pythia-410M,typed_all,depth (cut_lstar) on the DM: cut vs full,0.681,0.736,-0.055,-0.0685,-0.0405,177480709,353827845,1.9936129790872088,
+Pythia-410M,typed_all,depth (cut_lstar) on the LM: cut vs full,0.6255,0.7295,-0.104,-0.1195,-0.088,228986880,405334016,1.7701189517932205,
+Pythia-410M,typed_all,DM cut vs LM cut (cut_lstar),0.681,0.6255,0.0555,0.041,0.071,177480709,228986880,1.2902071514713185,same blocks; LM keeps its output layer
+Pythia-410M,typed_all,depth (cut_q3) on the DM: cut vs full,0.713,0.736,-0.023,-0.0335,-0.012,278250501,353827845,1.2716162009713685,
+Pythia-410M,typed_all,depth (cut_q3) on the LM: cut vs full,0.7105,0.7295,-0.019,-0.032,-0.005,329756672,405334016,1.2291912504502713,
+Pythia-410M,typed_all,DM cut vs LM cut (cut_q3),0.713,0.7105,0.0025,-0.011,0.0155,278250501,329756672,1.1851071995015023,same blocks; LM keeps its output layer
+Pythia-410M,typed_all,pooling: mean vs last token (DM),0.7035,0.736,-0.0325,-0.0445,-0.0205,353827845,353827845,1.0,
+Pythia-410M,typed_all,input table trimmed (DM),0.727,0.736,-0.009,-0.0185,0.001,307024901,353827845,1.1524402217786238,
+Pythia-410M,typed_all,input table trimmed (LM),0.712,0.7295,-0.0175,-0.028525,-0.006,358531072,405334016,1.1305408307818854,
+Pythia-410M,typed_all,DM trimmed vs LM trimmed,0.727,0.712,0.015,0.002,0.0275,307024901,358531072,1.1677589369208852,
+Qwen2.5-0.5B,boolq,output layer: DM full vs LM full,0.807,0.8195,-0.0125,-0.025,0.0,494037253,494032768,0.9999909217372318,"a = DM, b = LM"
+Qwen2.5-0.5B,boolq,depth (cut_q1) on the DM: cut vs full,0.6425,0.807,-0.1645,-0.1835,-0.1445,225614341,494037253,2.189742242493353,
+Qwen2.5-0.5B,boolq,depth (cut_q1) on the LM: cut vs full,0.6675,0.8195,-0.152,-0.172,-0.1315,225609856,494032768,2.1897658939155566,
+Qwen2.5-0.5B,boolq,DM cut vs LM cut (cut_q1),0.6425,0.6675,-0.025,-0.0425,-0.008,225614341,225609856,0.999980120944528,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,boolq,depth (cut_half) on the DM: cut vs full,0.734,0.807,-0.073,-0.089,-0.0575,315088645,494037253,1.5679309960535075,
+Qwen2.5-0.5B,boolq,depth (cut_half) on the LM: cut vs full,0.757,0.8195,-0.0625,-0.0775,-0.0465,315084160,494032768,1.5679390801492528,
+Qwen2.5-0.5B,boolq,DM cut vs LM cut (cut_half),0.734,0.757,-0.023,-0.0375,-0.008,315088645,315084160,0.9999857659104154,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,boolq,depth (cut_lstar) on the DM: cut vs full,0.798,0.807,-0.009,-0.0205,0.003,330001029,494037253,1.4970779166873447,
+Qwen2.5-0.5B,boolq,depth (cut_lstar) on the LM: cut vs full,0.7875,0.8195,-0.032,-0.0465,-0.018,329996544,494032768,1.4970846724988731,
+Qwen2.5-0.5B,boolq,DM cut vs LM cut (cut_lstar),0.798,0.7875,0.0105,-0.0030249999999999986,0.0245,330001029,329996544,0.9999864091332878,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,boolq,depth (cut_q3) on the DM: cut vs full,0.8135,0.807,0.0065,-0.003,0.016,404562949,494037253,1.2211628727276258,
+Qwen2.5-0.5B,boolq,depth (cut_q3) on the LM: cut vs full,0.8135,0.8195,-0.006,-0.0185,0.0065,404558464,494032768,1.221165324574695,
+Qwen2.5-0.5B,boolq,DM cut vs LM cut (cut_q3),0.8135,0.8135,0.0,-0.011,0.011,404562949,404558464,0.9999889139625586,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,boolq,pooling: mean vs last token (DM),0.8045,0.807,-0.0025,-0.014,0.009,494037253,494037253,1.0,
+Qwen2.5-0.5B,boolq,input table trimmed (DM),0.803,0.807,-0.004,-0.014,0.006,385674117,494037253,1.2809707243071227,
+Qwen2.5-0.5B,boolq,input table trimmed (LM),0.7865,0.8195,-0.033,-0.0465,-0.0195,385669632,494032768,1.2809739917505354,
+Qwen2.5-0.5B,boolq,DM trimmed vs LM trimmed,0.803,0.7865,0.0165,0.0035,0.0295,385674117,385669632,0.9999883710111664,
+Qwen2.5-0.5B,mmlu,output layer: DM full vs LM full,0.462,0.4885,-0.0265,-0.0415,-0.011,494037253,494032768,0.9999909217372318,"a = DM, b = LM"
+Qwen2.5-0.5B,mmlu,depth (cut_q1) on the DM: cut vs full,0.262,0.462,-0.2,-0.2245,-0.176,225614341,494037253,2.189742242493353,
+Qwen2.5-0.5B,mmlu,depth (cut_q1) on the LM: cut vs full,0.264,0.4885,-0.2245,-0.249,-0.19897500000000004,225609856,494032768,2.1897658939155566,
+Qwen2.5-0.5B,mmlu,DM cut vs LM cut (cut_q1),0.262,0.264,-0.002,-0.0225,0.0185,225614341,225609856,0.999980120944528,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,mmlu,depth (cut_half) on the DM: cut vs full,0.3005,0.462,-0.1615,-0.1845,-0.1385,315088645,494037253,1.5679309960535075,
+Qwen2.5-0.5B,mmlu,depth (cut_half) on the LM: cut vs full,0.287,0.4885,-0.2015,-0.2255,-0.178,315084160,494032768,1.5679390801492528,
+Qwen2.5-0.5B,mmlu,DM cut vs LM cut (cut_half),0.3005,0.287,0.0135,-0.007,0.035,315088645,315084160,0.9999857659104154,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,mmlu,depth (cut_lstar) on the DM: cut vs full,0.4555,0.462,-0.0065,-0.022,0.008,374738181,494037253,1.3183531277267955,
+Qwen2.5-0.5B,mmlu,depth (cut_lstar) on the LM: cut vs full,0.483,0.4885,-0.0055,-0.0175,0.0065,374733696,494032768,1.3183569379360003,
+Qwen2.5-0.5B,mmlu,DM cut vs LM cut (cut_lstar),0.4555,0.483,-0.0275,-0.0425,-0.013,374738181,374733696,0.9999880316438853,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,mmlu,depth (cut_q3) on the DM: cut vs full,0.4575,0.462,-0.0045,-0.0195,0.010024999999999977,404562949,494037253,1.2211628727276258,
+Qwen2.5-0.5B,mmlu,depth (cut_q3) on the LM: cut vs full,0.489,0.4885,0.0005,-0.0125,0.0125,404558464,494032768,1.221165324574695,
+Qwen2.5-0.5B,mmlu,DM cut vs LM cut (cut_q3),0.4575,0.489,-0.0315,-0.0455,-0.018,404562949,404558464,0.9999889139625586,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,mmlu,pooling: mean vs last token (DM),0.434,0.462,-0.028,-0.046024999999999996,-0.0095,494037253,494037253,1.0,
+Qwen2.5-0.5B,mmlu,input table trimmed (DM),0.419,0.462,-0.043,-0.059,-0.028,386085381,494037253,1.279606214875046,
+Qwen2.5-0.5B,mmlu,input table trimmed (LM),0.437,0.4885,-0.0515,-0.0655,-0.0375,386080896,494032768,1.2796094629867416,
+Qwen2.5-0.5B,mmlu,DM trimmed vs LM trimmed,0.419,0.437,-0.018,-0.034,-0.0015,386085381,386080896,0.9999883833985416,
+Qwen2.5-0.5B,typed_all,output layer: DM full vs LM full,0.767,0.7295,0.0375,0.0245,0.05052499999999998,494037253,494032768,0.9999909217372318,"a = DM, b = LM"
+Qwen2.5-0.5B,typed_all,depth (cut_q1) on the DM: cut vs full,0.61,0.767,-0.157,-0.1745,-0.138,225614341,494037253,2.189742242493353,
+Qwen2.5-0.5B,typed_all,depth (cut_q1) on the LM: cut vs full,0.583,0.7295,-0.1465,-0.1645,-0.128,225609856,494032768,2.1897658939155566,
+Qwen2.5-0.5B,typed_all,DM cut vs LM cut (cut_q1),0.61,0.583,0.027,0.012,0.042,225614341,225609856,0.999980120944528,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,typed_all,depth (cut_half) on the DM: cut vs full,0.6525,0.767,-0.1145,-0.1315,-0.097,315088645,494037253,1.5679309960535075,
+Qwen2.5-0.5B,typed_all,depth (cut_half) on the LM: cut vs full,0.6375,0.7295,-0.092,-0.1095,-0.074,315084160,494032768,1.5679390801492528,
+Qwen2.5-0.5B,typed_all,DM cut vs LM cut (cut_half),0.6525,0.6375,0.015,0.0025,0.0275,315088645,315084160,0.9999857659104154,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,typed_all,depth (cut_lstar) on the DM: cut vs full,0.7625,0.767,-0.0045,-0.0165,0.007,359825797,494037253,1.3729900888679196,
+Qwen2.5-0.5B,typed_all,depth (cut_lstar) on the LM: cut vs full,0.726,0.7295,-0.0035,-0.0165,0.0095,359821312,494032768,1.3729947380104044,
+Qwen2.5-0.5B,typed_all,DM cut vs LM cut (cut_lstar),0.7625,0.726,0.0365,0.023,0.05,359825797,359821312,0.9999875356351952,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,typed_all,depth (cut_q3) on the DM: cut vs full,0.779,0.767,0.012,0.0015,0.0225,404562949,494037253,1.2211628727276258,
+Qwen2.5-0.5B,typed_all,depth (cut_q3) on the LM: cut vs full,0.7635,0.7295,0.034,0.0225,0.046,404558464,494032768,1.221165324574695,
+Qwen2.5-0.5B,typed_all,DM cut vs LM cut (cut_q3),0.779,0.7635,0.0155,0.005,0.026,404562949,404558464,0.9999889139625586,same blocks; LM keeps its output layer
+Qwen2.5-0.5B,typed_all,pooling: mean vs last token (DM),0.7415,0.767,-0.0255,-0.0385,-0.012,494037253,494037253,1.0,
+Qwen2.5-0.5B,typed_all,input table trimmed (DM),0.7415,0.767,-0.0255,-0.036,-0.014,360956165,494037253,1.3686904419543575,
+Qwen2.5-0.5B,typed_all,input table trimmed (LM),0.7535,0.7295,0.024,0.0125,0.03552499999999997,360951680,494032768,1.3686950231122348,
+Qwen2.5-0.5B,typed_all,DM trimmed vs LM trimmed,0.7415,0.7535,-0.012,-0.0235,-0.0005,360956165,360951680,0.9999875746685196,
+Qwen2.5-1.5B,boolq,output layer: DM full vs LM full,0.842,0.8595,-0.0175,-0.027,-0.008,1543721989,1543714304,0.9999950217720194,"a = DM, b = LM"
+Qwen2.5-1.5B,typed_all,output layer: DM full vs LM full,0.789,0.791,-0.002,-0.012,0.008,1543721989,1543714304,0.9999950217720194,"a = DM, b = LM"

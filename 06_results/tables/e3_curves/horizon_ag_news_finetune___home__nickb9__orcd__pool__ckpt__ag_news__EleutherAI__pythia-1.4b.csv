@@ -1,0 +1,10 @@
+n_tokens,disagreement,accuracy,_part
+0,0.737,0.264,ag_news_finetune
+4,0.348,0.641,ag_news_finetune
+8,0.219,0.764,ag_news_finetune
+16,0.104,0.868,ag_news_finetune
+32,0.038,0.899,ag_news_finetune
+64,0.008,0.912,ag_news_finetune
+128,0.0,0.92,ag_news_finetune
+256,0.0,0.92,ag_news_finetune
+384,0.0,0.92,ag_news_finetune

@@ -1,0 +1,10 @@
+ckpt,task,model,which,layer,n_train,seed,C,acc,ce_bits
+EleutherAI/pythia-410m,typed_all,base,last,24,64,0,0.1,0.4285,2.5986386132754973
+EleutherAI/pythia-410m,typed_all,base,last,24,512,0,0.01,0.497,1.496546364431263
+EleutherAI/pythia-410m,typed_all,base,last,24,2000,0,0.1,0.5725,1.3966634836860254
+EleutherAI/pythia-410m,typed_all,base,lstar,10,64,0,0.1,0.434,2.400816368633851
+EleutherAI/pythia-410m,typed_all,base,lstar,10,512,0,0.01,0.498,1.490808972267755
+EleutherAI/pythia-410m,typed_all,base,lstar,10,2000,0,0.1,0.5775,1.3916209595884725
+EleutherAI/pythia-410m,typed_all,base,best,12,64,0,0.1,0.45,2.5174206703639266
+EleutherAI/pythia-410m,typed_all,base,best,12,512,0,1.0,0.54,2.2192337492452068
+EleutherAI/pythia-410m,typed_all,base,best,12,2000,0,1.0,0.585,1.6768734641383094

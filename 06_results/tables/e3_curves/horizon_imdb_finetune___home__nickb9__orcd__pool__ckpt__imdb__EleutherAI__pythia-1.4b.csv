@@ -1,0 +1,10 @@
+n_tokens,disagreement,accuracy,_part
+0,0.482,0.535,imdb_finetune
+4,0.447,0.572,imdb_finetune
+8,0.389,0.622,imdb_finetune
+16,0.316,0.687,imdb_finetune
+32,0.223,0.766,imdb_finetune
+64,0.133,0.844,imdb_finetune
+128,0.066,0.899,imdb_finetune
+256,0.026,0.921,imdb_finetune
+384,0.0,0.935,imdb_finetune

@@ -1,0 +1,54 @@
+{
+ "ladder": "qwen25",
+ "task": "typed_noul",
+ "model": "Qwen/Qwen2.5-3B",
+ "params_total": 3085938688,
+ "params_input_embedding": 311164928,
+ "params_unembedding": 0,
+ "tied": true,
+ "d_model": 2048,
+ "params_backbone": 3085938688,
+ "n_blocks": 36,
+ "delta": 0.01,
+ "h_floor_bits": 0.8771936017336823,
+ "lstar_val": 36,
+ "lstar_val_frac": 1.0,
+ "lstar_val_test_diff": 0.0,
+ "lstar_val_test_lo": 0.0,
+ "lstar_val_passes": true,
+ "lstar_val_tried": [
+  [
+   27,
+   false
+  ],
+  [
+   28,
+   false
+  ],
+  [
+   29,
+   false
+  ],
+  [
+   32,
+   false
+  ],
+  [
+   36,
+   true
+  ]
+ ],
+ "lstar_seq": 36,
+ "lstar_seq_frac": 1.0,
+ "best_layer": 32,
+ "best_layer_frac": 0.8888888888888888,
+ "acc_last": 0.8066666666666666,
+ "acc_lstar": 0.8066666666666666,
+ "acc_best": 0.815,
+ "val_acc_last": 0.8104575163398693,
+ "size_full": 3085942786,
+ "size_lstar": 3085942786,
+ "size_best": 2777634590,
+ "R_depth": 1.0,
+ "R_depth_seq": 1.0
+}

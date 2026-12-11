@@ -1,0 +1,14 @@
+python 04_experiments/E11_equal_training/run_e11.py --ckpt Qwen/Qwen2.5-1.5B --task typed_all --side dm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt Qwen/Qwen2.5-1.5B --task typed_all --side lm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt EleutherAI/pythia-1.4b --task imdb --side dm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt EleutherAI/pythia-1.4b --task imdb --side lm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt Qwen/Qwen2.5-1.5B --task boolq --side dm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt Qwen/Qwen2.5-1.5B --task boolq --side lm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt EleutherAI/pythia-1.4b --task typed_all --side dm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt EleutherAI/pythia-1.4b --task typed_all --side lm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt Qwen/Qwen2.5-1.5B --task mmlu --side dm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt Qwen/Qwen2.5-1.5B --task mmlu --side lm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt EleutherAI/pythia-1.4b --task boolq --side dm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_e11.py --ckpt EleutherAI/pythia-1.4b --task boolq --side lm --stage mvs --variants --lrs 2.1e-6 4.1e-6
+python 04_experiments/E11_equal_training/run_base.py --ckpt Qwen/Qwen2.5-1.5B
+python 04_experiments/E11_equal_training/run_base.py --ckpt EleutherAI/pythia-1.4b

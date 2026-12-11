@@ -1,0 +1,9 @@
+task,family,model,h90_tokens,gamma,median_field_tokens,full_accuracy,n_test,timestamp,_part
+ag_news,finetune,/home/nickb9/orcd/pool/ckpt/ag_news/EleutherAI__pythia-1.4b,16.697316069599914,1.3412746537855047,51.0,0.92,1000,2026-11-22 11:54:39,ag_news_finetune
+ag_news,prompt,EleutherAI/pythia-12b,44.5520648547179,1.5582167054019076,51.0,0.471,1000,2026-11-22 12:01:46,ag_news_prompt
+anli,finetune,/home/nickb9/orcd/pool/ckpt/anli/EleutherAI__pythia-1.4b,76.74359925125778,1.473997079962333,72.5,0.424,1000,2026-11-22 12:11:48,anli_finetune
+boolq,finetune,/home/nickb9/orcd/pool/ckpt/boolq/EleutherAI__pythia-1.4b,67.63386625441086,0.8874386179350263,108.0,0.761,1000,2026-11-22 11:57:51,boolq_finetune
+imdb,finetune,/home/nickb9/orcd/pool/ckpt/imdb/EleutherAI__pythia-1.4b,90.10245243762733,0.6670727383235023,223.5,0.935,1000,2026-11-22 11:55:12,imdb_finetune
+imdb,prompt,EleutherAI/pythia-12b,102.89308711812896,0.5877605974252629,223.5,0.923,1000,2026-11-22 12:05:54,imdb_prompt
+typed_all,finetune,/home/nickb9/orcd/pool/ckpt/typed_all/EleutherAI__pythia-1.4b,200.66774650194986,0.529435720242698,245.0,0.698,1000,2026-11-22 12:05:13,typed_all_finetune
+typed_noul,finetune,/home/nickb9/orcd/pool/ckpt/typed_noul/EleutherAI__pythia-1.4b,291.2690421118963,0.27139856536638957,248.0,0.78,600,2026-11-22 11:57:32,typed_noul_finetune

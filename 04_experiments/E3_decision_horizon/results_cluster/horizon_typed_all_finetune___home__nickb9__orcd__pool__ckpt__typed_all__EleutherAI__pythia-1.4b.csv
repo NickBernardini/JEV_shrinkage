@@ -1,0 +1,10 @@
+n_tokens,disagreement,accuracy,_part
+0,0.529,0.381,typed_all_finetune
+4,0.529,0.381,typed_all_finetune
+8,0.515,0.393,typed_all_finetune
+16,0.499,0.393,typed_all_finetune
+32,0.493,0.399,typed_all_finetune
+64,0.477,0.401,typed_all_finetune
+128,0.229,0.593,typed_all_finetune
+256,0.03,0.7,typed_all_finetune
+384,0.0,0.698,typed_all_finetune

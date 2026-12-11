@@ -1,0 +1,109 @@
+# typed-decisions (LocalLLaMA/typed-decisions), test split: 400 cases x 5 questions = 2,000 decisions. Accuracy = argmax
+# agreement with the gold (mean of 3 samples of a teacher of "roughly 4B-class capability", per the dataset card).
+# Copied 2026-11-21 from (a) the dataset card leaderboard, zero-shot table ("card_zero_shot", with rank) and
+# "Fitted or fine-tuned on train" table ("card_fitted"), and (b) the README of github.com/ikermoel/open-alternative-jev
+# ("so1_readme"), whose typed-decisions table uses the same third-party scorer (it reproduces Laya's published numbers).
+# params = parameter count as stated in the source (model name or parenthesis); None of these counts were checked by us.
+# family: prompted_general = stock LLM asked by prompt (no decision training); general_decision = trained for typed
+#   decisions on other data, zero-shot here; specialist = fitted or fine-tuned on this benchmark's train split.
+# frontier = 0 excludes: ensembles, mixture-of-experts (total vs active size ambiguous), hand-built rules, model
+#   selection on train, served duplicates, unknown size.
+model,family,params,accuracy,source,scored_by,frontier,note
+Qwen3-0.6B,prompted_general,6.0e8,0.291,so1_readme,so1 author,1,packed readout; 0.388 one question per request
+Qwen3-1.7B,prompted_general,1.7e9,0.459,so1_readme,so1 author,1,
+Qwen3.5-2B,prompted_general,2.0e9,0.473,so1_readme,so1 author,1,
+Qwen3.5-4B,prompted_general,4.0e9,0.593,so1_readme,so1 author,1,
+Qwen3.6-27B (8-bit),prompted_general,2.7e10,0.737,so1_readme,so1 author,1,
+Qwen3.8-27B (base),prompted_general,2.7e10,0.661,card_zero_shot rank 31,outside evaluator,1,
+Quyet-1.0-Large,general_decision,3.1e10,0.791,card_zero_shot rank 1,dataset authors,1,
+Baseten Mammoth 1,general_decision,2.7e10,0.768,card_zero_shot rank 3,dataset authors,1,from Qwen3.5-27B
+Amos 1 medium,general_decision,9.0e9,0.7645,card_zero_shot rank 4,creator,1,
+Amos 1 large,general_decision,2.7e10,0.761,card_zero_shot rank 5,creator,1,
+pplx-decider-v1.1-27b,general_decision,2.7e10,0.753,card_zero_shot rank 6,Hugging Face,1,
+FastBrain-9B,general_decision,9.4e9,0.7525,card_zero_shot rank 7,creator,1,Qwen3.5-9B + 116M decision head
+d3,general_decision,2.7e10,0.749,card_zero_shot rank 8,Hugging Face,1,
+Baseten Elephant 1,general_decision,9.0e9,0.748,card_zero_shot rank 9,dataset authors,1,from Qwen3.5-9B
+Darwin-27B-ZTC,general_decision,2.7e10,0.743,card_zero_shot rank 10,creator,1,
+d3-mini,general_decision,4.0e9,0.743,card_zero_shot rank 11,Hugging Face,1,
+linne-oak 1.0,general_decision,3.1e10,0.739,card_zero_shot rank 13,creator,1,
+d3-turbo,general_decision,2.6e10,0.736,card_zero_shot rank 15,Hugging Face,1,
+signpost-d-9b,general_decision,9.7e9,0.7345,card_zero_shot rank 16,creator,0,candidates chosen on train
+clef,general_decision,2.7e10,0.728,card_zero_shot rank 17,Hugging Face,1,
+openjev,general_decision,2.7e10,0.728,card_zero_shot rank 18,Hugging Face,1,
+d3-flash,general_decision,9.0e9,0.717,card_zero_shot rank 21,Hugging Face,1,
+jev-vision-27b,general_decision,2.7e10,0.714,card_zero_shot rank 23,creator,1,Qwen3.8-27B + LoRA
+signpost-d-4b,general_decision,4.5e9,0.712,card_zero_shot rank 24,creator,1,
+clef-flash,general_decision,9.0e9,0.710,card_zero_shot rank 25,Hugging Face,1,
+prima-ratio + 12B,general_decision,1.2e10,0.702,card_zero_shot rank 26,creator,1,
+JEV-27B-VL,general_decision,2.8e10,0.688,card_zero_shot rank 28,Hugging Face,1,
+clef-omni,general_decision,3.5e10,0.673,card_zero_shot rank 29,Hugging Face,1,
+d1-3B,general_decision,3.0e9,0.656,card_zero_shot rank 32,Hugging Face,1,
+d1-2B-OptiQ-4bit,general_decision,2.0e9,0.641,card_zero_shot rank 33,creator,1,4-bit quantised d1-2B
+d1-2B,general_decision,2.0e9,0.637,card_zero_shot rank 34,creator,1,
+d3-nano,general_decision,2.0e9,0.629,card_zero_shot rank 35,Hugging Face,1,
+d3-lite,general_decision,8.0e8,0.531,card_zero_shot rank 38,Hugging Face,1,
+GEV-26B-Decide,general_decision,2.6e10,0.522,card_zero_shot rank 39,Hugging Face,1,
+Jeff-Qwen3.5-2B,general_decision,2.0e9,0.511,card_zero_shot rank 40,dataset authors,1,size from name
+JEV-27B,general_decision,2.7e10,0.495,card_zero_shot rank 41,Hugging Face,1,
+Jeff-Qwen3.5-0.8B,general_decision,8.0e8,0.483,card_zero_shot rank 42,dataset authors,1,size from name
+d3-edge,general_decision,6.0e8,0.425,card_zero_shot rank 43,Hugging Face,1,
+THX-01,general_decision,3.0e8,0.377,card_zero_shot rank 44,Hugging Face,1,
+Blink v0.3 (26B-A4B),general_decision,2.6e10,0.727,card_zero_shot rank 20,dataset authors,0,mixture of experts
+Featherless Simple Jev (35B-A3B),general_decision,3.5e10,0.716,card_zero_shot rank 22,dataset authors,0,mixture of experts
+JEV-35B,general_decision,3.5e10,0.700,card_zero_shot rank 27,Hugging Face,0,mixture of experts
+K-Decision-9B-v2,specialist,9.0e9,0.8295,card_fitted rank 1,creator,1,not rescored
+ZhiPan-Z3-Pro (14-run ensemble),specialist,4.0e9,0.8265,card_fitted rank 2,creator,0,ensemble
+Decider-4B,specialist,4.0e9,0.826,card_fitted rank 3,creator,1,train plus other decision data
+TypeCraft ens3,specialist,4.0e9,0.821,card_fitted rank 4,creator,0,3-model ensemble
+K-Decision-9B,specialist,9.0e9,0.818,card_fitted rank 5,creator,1,
+Arbiter-4B,specialist,4.0e9,0.817,card_fitted rank 6,creator,1,
+Darwin-27B-ZTC-v5,specialist,2.7e10,0.812,card_fitted rank 7,creator,1,full fine-tune
+ministral3-3b-reasoning-typed-decisions,specialist,3.0e9,0.808,card_fitted rank 8,creator,1,full fine-tune
+Amos 1 large + per-question priors,specialist,2.7e10,0.8025,card_fitted rank 9,creator,1,priors fitted on train; no weights changed
+sysone-typed-decisions-0.4B,specialist,4.0e8,0.8025,card_fitted rank 10,creator,1,Ettin encoder 400M
+OpenDecider-large-td (80B-A3B),specialist,8.0e10,0.801,card_fitted rank 11,creator,0,mixture of experts
+pramana-2b,specialist,2.0e9,0.8005,card_fitted rank 12,creator,1,
+ZhiPan2.1-4B,specialist,4.0e9,0.8005,card_fitted rank 13,creator,1,
+od1-typed-decisions,specialist,4.0e9,0.797,card_fitted rank 14,creator,1,
+pramana-0.8b,specialist,8.0e8,0.797,card_fitted rank 15,creator,1,
+FastBrain-9B + per-question priors,specialist,9.4e9,0.797,card_fitted rank 16,creator,1,no weights changed
+OpenDecider-nano,specialist,4.0e8,0.796,card_fitted rank 17,creator,1,400M encoder
+Rev-gen1-midi,specialist,2.56e10,0.7945,card_fitted rank 18,creator,1,private; mix including filtered train
+OpenDecider-small-td,specialist,4.0e9,0.792,card_fitted rank 19,creator,1,
+Phocinae-Largha-150M-v1,specialist,1.443e8,0.791,card_fitted rank 20,creator,1,mmBERT-small
+nullspan,specialist,3.95e8,0.790,card_fitted rank 21,creator,1,ModernBERT-large
+Rev-gen1-midi-lite,specialist,1.57e10,0.7885,card_fitted rank 22,creator,1,private
+OpenDecider-medium-td (30B-A3B),specialist,3.0e10,0.788,card_fitted rank 23,creator,0,mixture of experts
+SafeDecide-400M,specialist,4.0e8,0.787,card_fitted rank 24,creator,1,Ettin encoder 400M
+Rev-gen1-mini-lite,specialist,2.8e9,0.7775,card_fitted rank 25,creator,1,private
+Rev-gen1-mini,specialist,4.2e9,0.776,card_fitted rank 26,creator,1,private
+soft-decider-421m,specialist,4.21e8,0.774,card_fitted rank 27,creator,1,
+Qwen3.5-4B-typed-decisions,specialist,4.0e9,0.7725,card_fitted rank 28,creator,1,
+ZhiPan2-4B,specialist,4.0e9,0.771,card_fitted rank 29,creator,1,
+lazydecider-0.8b,specialist,8.0e8,0.770,card_fitted rank 30,creator,1,
+embeddinggemma-2-ft-typed-decision,specialist,3.0e8,0.770,card_fitted rank 31,creator,1,another benchmark table lists 272M
+Laya typed-decisions,specialist,4.21e8,0.766,card_fitted rank 32,creator,1,421M from the ML-Intern-lab results table
+Rev-gen1-micro-lite,specialist,1.3e9,0.7645,card_fitted rank 33,creator,1,private
+Rev-gen1-micro,specialist,1.9e9,0.7645,card_fitted rank 34,creator,1,private
+Rev-gen1-UltraBERT-150M,specialist,1.5e8,0.763,card_fitted rank 35,creator,1,private
+Rev-gen1-UltraBERT-380M,specialist,3.78e8,0.762,card_fitted rank 36,creator,1,private
+gemma3-270m-typed-decisions (specialist),specialist,2.7e8,0.761,card_fitted rank 37,creator,1,full fine-tune
+nanoGentzen-v3,specialist,4.93e6,0.7585,card_fitted rank 38,creator,0,rules and distributions built for this benchmark
+SafeDecide-140M,specialist,1.4e8,0.754,card_fitted rank 39,creator,1,mmBERT-small
+Seb-9B,specialist,9.0e9,0.754,card_fitted rank 40,creator,1,
+tasksource-decider-nano,specialist,1.49e8,0.7515,card_fitted rank 41,creator,1,train is 0.5% of its mix
+Rev-gen1-nano,specialist,7.52e8,0.7515,card_fitted rank 42,creator,1,private
+ProKope-421M-8K,specialist,4.21e8,0.7185,card_fitted rank 43,creator,1,
+serin-0.8b,specialist,8.0e8,0.7165,card_fitted rank 44,creator,1,
+gemma3-270m-typed-decisions (general recipe),specialist,2.7e8,0.702,card_fitted rank 45,creator,1,
+Bekko System One v0 400M,specialist,4.0e8,0.668,card_fitted rank 47,dataset authors,1,train plus other data
+vega-08b-public-intents,specialist,8.0e8,0.663,card_fitted rank 48,creator,1,
+ModernBERT-base (dataset authors),specialist,1.49e8,0.646,card_fitted rank 49,dataset authors,1,fitted per workflow
+Rev-gen1-EmbeddingGemma-2-Frozen,specialist,2.72e8,0.6015,card_fitted rank 50,creator,1,frozen encoder (a probe)
+MiniLM-L6 (dataset authors),specialist,2.2e7,0.587,card_fitted rank 51,dataset authors,1,fitted per workflow
+Bekko System One v0 68M,specialist,6.8e7,0.537,card_fitted rank 52,dataset authors,1,
+Bekko System One v0 17M,specialist,1.7e7,0.483,card_fitted rank 53,dataset authors,1,
+TypeSafe Jev 1.13.0,reference,,0.727,card_zero_shot rank 19,dataset authors,0,size not public: placed only as an effective size
+Prior (ignores the input),reference,,0.470,card reading-a-score,dataset authors,0,floor
+Perfect factor recovery,reference,,0.704,card reading-a-score,dataset authors,0,model fitted to the latent factors
+Teacher self-agreement,reference,,0.735,card reading-a-score,dataset authors,0,ceiling

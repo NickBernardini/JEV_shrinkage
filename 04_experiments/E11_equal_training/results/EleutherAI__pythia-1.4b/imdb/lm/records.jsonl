@@ -1,0 +1,1 @@
+{"step": "lr_run", "variant": "full", "lr": 2.1e-06, "val_acc": 0.952, "val_before": 0.387, "minutes": 16.22, "steps": 939, "size": 1414647808, "n_blocks": 24, "n_blocks_full": 24, "n_kept": null, "tied": false, "spec": {}, "model_path": "/home/nickb9/orcd/pool/ckpt/e11/EleutherAI__pythia-1.4b/imdb/lm/full_lr2.1e-06.pt", "timestamp": "2026-11-30 06:30:59"}

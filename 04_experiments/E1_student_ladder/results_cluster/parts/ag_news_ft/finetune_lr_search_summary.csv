@@ -1,0 +1,16 @@
+task,model,lr,val_accuracy,minutes,lora_r,seed,lp_init,val_accuracy_before,timestamp
+ag_news,EleutherAI/pythia-70m,2.7e-06,0.885,0.3962664842605591,0,0,True,0.864,2026-11-22 03:18:04
+ag_news,EleutherAI/pythia-70m,5.5e-06,0.894,0.370266060034434,0,0,True,0.864,2026-11-22 03:18:29
+ag_news,EleutherAI/pythia-70m,1.1e-05,0.901,0.3756216287612915,0,0,True,0.864,2026-11-22 03:18:55
+ag_news,EleutherAI/pythia-160m,2.7e-06,0.911,0.8730999906857808,0,0,True,0.872,2026-11-22 03:20:03
+ag_news,EleutherAI/pythia-160m,5.5e-06,0.928,0.8730923732121786,0,0,True,0.872,2026-11-22 03:21:02
+ag_news,EleutherAI/pythia-160m,1.1e-05,0.918,0.8727201461791992,0,0,True,0.872,2026-11-22 03:21:59
+ag_news,EleutherAI/pythia-410m,2.1e-06,0.916,2.4667730569839477,0,0,True,0.905,2026-11-22 03:24:56
+ag_news,EleutherAI/pythia-410m,4.1e-06,0.915,2.466382606824239,0,0,True,0.905,2026-11-22 03:27:38
+ag_news,EleutherAI/pythia-410m,8.2e-06,0.922,2.4677852272987364,0,0,True,0.905,2026-11-22 03:30:12
+ag_news,EleutherAI/pythia-1b,1e-06,0.916,5.428913501898448,0,0,True,0.903,2026-11-22 03:36:40
+ag_news,EleutherAI/pythia-1b,2.1e-06,0.917,5.429146897792816,0,0,True,0.903,2026-11-22 03:42:35
+ag_news,EleutherAI/pythia-1b,4.1e-06,0.93,5.428746875127157,0,0,True,0.903,2026-11-22 03:48:30
+ag_news,EleutherAI/pythia-1.4b,1e-06,0.918,8.09770784775416,0,0,True,0.91,2026-11-22 03:58:18
+ag_news,EleutherAI/pythia-1.4b,2.1e-06,0.917,8.09124187628428,0,0,True,0.91,2026-11-22 04:07:07
+ag_news,EleutherAI/pythia-1.4b,4.1e-06,0.924,8.081454586982726,0,0,True,0.91,2026-11-22 04:15:30

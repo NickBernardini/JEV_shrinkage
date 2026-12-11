@@ -1,0 +1,10 @@
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run ho_imdb
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run ho_imdb
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run ho_ag_news
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run ho_ag_news
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run ho_anli
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run ho_anli
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run ho_wf_agent_trace_observability
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run ho_wf_agent_trace_observability
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run soft_all8
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run soft_all8

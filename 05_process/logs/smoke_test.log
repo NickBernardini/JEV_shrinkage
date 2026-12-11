@@ -1,0 +1,322 @@
+W1121 19:11:12.238000 28487 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+maths checks passed
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 81.81it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 169.84it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 122.76it/s]
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 8161.26it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (530 > 512). Running this sequence through the model will result in indexing errors
+[prompt] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a shots=0: acc 0.521  (0.0 min)
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 9520.92it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (530 > 512). Running this sequence through the model will result in indexing errors
+[prompt] imdb /tmp/shrink_smoke_8scfp1pd/tiny_b shots=0: acc 0.458  (0.0 min)
+Loading weights:   0%|          | 0/52 [00:00<?, ?it/s]Loading weights: 100%|██████████| 52/52 [00:00<00:00, 10221.86it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (530 > 512). Running this sequence through the model will result in indexing errors
+[prompt] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c shots=0: acc 0.542  (0.1 min)
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 7613.15it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (597 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[prompt] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a shots=2: acc 0.562  (0.1 min)
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 13177.80it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (673 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a layer 1/2: acc 0.562 (val 0.656)
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a layer 2/2: acc 0.542 (val 0.688)
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 8725.80it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (673 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_b layer 1/2: acc 0.542 (val 0.594)
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_b layer 2/2: acc 0.500 (val 0.656)
+Loading weights:   0%|          | 0/52 [00:00<?, ?it/s]Loading weights: 100%|██████████| 52/52 [00:00<00:00, 7963.19it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (673 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (673 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c layer 1/4: acc 0.562 (val 0.594)
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c layer 2/4: acc 0.542 (val 0.656)
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c layer 3/4: acc 0.500 (val 0.656)
+[probe] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c layer 4/4: acc 0.521 (val 0.656)
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 9342.20it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_a
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a lr=0.0001: val acc 0.344 (0.0 min)
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 8878.57it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_a
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a lr=0.0003: val acc 0.656 (0.0 min)
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a: selected lr=0.0003, test acc 0.542, decision-model params 993,922
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 163.98it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (673 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 11724.42it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_b
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_b lr=0.0001: val acc 0.625 (0.0 min)
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 13368.69it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_b
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_b lr=0.0003: val acc 0.531 (0.0 min)
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_b: selected lr=0.0001, test acc 0.521, decision-model params 2,020,610
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 214.83it/s]
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (673 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+Loading weights:   0%|          | 0/51 [00:00<?, ?it/s]Loading weights: 100%|██████████| 51/51 [00:00<00:00, 11625.52it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_c
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c lr=0.0001: val acc 0.656 (0.0 min)
+Loading weights:   0%|          | 0/51 [00:00<?, ?it/s]Loading weights: 100%|██████████| 51/51 [00:00<00:00, 8609.07it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_c
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c lr=0.0003: val acc 0.594 (0.0 min)
+[finetune] imdb /tmp/shrink_smoke_8scfp1pd/tiny_c: selected lr=0.0001, test acc 0.500, decision-model params 3,229,634
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 95.36it/s]
+[analyze] imdb: done -> /tmp/shrink_smoke_8scfp1pd/results/analysis/summary_imdb.md
+# E1/E2 cross-task results
+
+| task | knowledge | floor | ceiling | Delta_total | Delta_total_lo | Delta_total_hi | delta_total | Delta_infer | Delta_adapt | Delta_head |
+|---|---|---|---|---|---|---|---|---|---|---|
+| imdb | input | 0.54 | 0.97 | -0.24 | -8.12 | 0.12 | 0.01 | -0.13 | -0.18 | 0.06 |
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 12727.92it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[prompt] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_a shots=0: acc 0.458  (0.0 min)
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 9523.23it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[prompt] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_b shots=0: acc 0.333  (0.0 min)
+Loading weights:   0%|          | 0/52 [00:00<?, ?it/s]Loading weights: 100%|██████████| 52/52 [00:00<00:00, 13265.04it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[prompt] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c shots=0: acc 0.250  (0.0 min)
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 10435.45it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_a layer 1/2: acc 0.438 (val 0.469)
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_a layer 2/2: acc 0.458 (val 0.375)
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 5538.86it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_b layer 1/2: acc 0.417 (val 0.500)
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_b layer 2/2: acc 0.396 (val 0.438)
+Loading weights:   0%|          | 0/52 [00:00<?, ?it/s]Loading weights: 100%|██████████| 52/52 [00:00<00:00, 6550.84it/s]
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c layer 1/4: acc 0.312 (val 0.250)
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c layer 2/4: acc 0.417 (val 0.250)
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c layer 3/4: acc 0.375 (val 0.281)
+[probe] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c layer 4/4: acc 0.312 (val 0.281)
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 12695.76it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_a
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_a lr=0.0001: val acc 0.469 (0.0 min)
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 3378.37it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_a
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_a lr=0.0003: val acc 0.406 (0.0 min)
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_a: selected lr=0.0001, test acc 0.438, decision-model params 994,021
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 10757.69it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_b
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_b lr=0.0001: val acc 0.406 (0.0 min)
+Loading weights:   0%|          | 0/27 [00:00<?, ?it/s]Loading weights: 100%|██████████| 27/27 [00:00<00:00, 9543.76it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_b
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (584 > 512). Running this sequence through the model will result in indexing errors
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_b lr=0.0003: val acc 0.469 (0.0 min)
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_b: selected lr=0.0003, test acc 0.479, decision-model params 2,020,805
+Loading weights:   0%|          | 0/51 [00:00<?, ?it/s]Loading weights: 100%|██████████| 51/51 [00:00<00:00, 9342.25it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_c
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c lr=0.0001: val acc 0.406 (0.0 min)
+Loading weights:   0%|          | 0/51 [00:00<?, ?it/s]Loading weights: 100%|██████████| 51/51 [00:00<00:00, 9395.18it/s]
+[transformers] [1mGPTNeoXModel LOAD REPORT[0m from: /tmp/shrink_smoke_8scfp1pd/tiny_c
+Key              | Status     |  | 
+-----------------+------------+--+-
+embed_out.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since LocalLLaMA/typed-decisions couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'all' at /Users/nickbernardini/.cache/huggingface/datasets/LocalLLaMA___typed-decisions/all/0.0.0/822f44b399bcc4ba87569c0d0e35c2bcbaede672 (last modified on Sat Nov 21 17:59:13 2026).
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c lr=0.0003: val acc 0.406 (0.0 min)
+[finetune] typed_all /tmp/shrink_smoke_8scfp1pd/tiny_c: selected lr=0.0001, test acc 0.458, decision-model params 3,229,925
+[analyze] typed_all: done -> /tmp/shrink_smoke_8scfp1pd/results/analysis/summary_typed_all.md
+# E1/E2 cross-task results
+
+| task | knowledge | floor | ceiling | Delta_total | Delta_total_lo | Delta_total_hi | delta_total | Delta_infer | Delta_adapt | Delta_head |
+|---|---|---|---|---|---|---|---|---|---|---|
+| typed_all | input | 0.44 | 0.83 | 5.57 | -1.72 | 8.03 | -0.47 | -1.59 | 7.04 | 0.12 |
+# E6: calibration along the ladder
+
+Slope = change per factor of 10 in size (negative = the metric falls as models grow).
+H4 expects: error slope < 0; ECE and log-temperature slopes more negative than the error slope in relative terms; AUROC slope near 0.
+
+- imdb / finetune: error +0.080 [+0.011, +0.168]; ece +0.022 [+0.031, +0.285]; ece_after_ts -0.163 [-0.025, +0.181]; log_temperature -0.831 [-1.703, +3.088]; auroc +0.131 [-0.501, +0.164]
+- imdb / probe_best: error +0.014 [-0.051, +0.376]; ece -0.000 [-0.309, +0.147]; ece_after_ts -0.070 [-0.105, +0.072]; log_temperature +0.581 [-0.631, +6.769]; auroc -0.282 [-0.665, -0.113]
+- imdb / probe_full: error +0.048 [-0.137, +0.318]; ece +0.219 [-0.121, +0.433]; ece_after_ts -0.103 [-0.294, +0.155]; log_temperature +2.560 [+0.305, +6.723]; auroc -0.466 [-0.766, -0.482]
+- imdb / prompt: error -0.019 [+0.003, +0.154]; ece +0.054 [-0.113, +0.078]; ece_after_ts +0.020 [-0.010, +0.069]; log_temperature +2.421 [-4.371, +5.747]; auroc +0.040 [-0.480, -0.012]
+Loading weights:   0%|          | 0/28 [00:00<?, ?it/s]Loading weights: 100%|██████████| 28/28 [00:00<00:00, 11909.59it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (530 > 512). Running this sequence through the model will result in indexing errors
+Using the latest cached version of the dataset since stanfordnlp/imdb couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'plain_text' at /Users/nickbernardini/.cache/huggingface/datasets/stanfordnlp___imdb/plain_text/0.0.0/e6281661ce1c48d982bc483cf8a173c1bbeb5d31 (last modified on Tue Nov 10 18:47:14 2026).
+[horizon] imdb n=0: D=0.667  A=0.333
+[horizon] imdb n=4: D=0.625  A=0.292
+[horizon] imdb n=8: D=0.583  A=0.333
+[horizon] imdb n=16: D=0.417  A=0.250
+[horizon] imdb n=32: D=0.292  A=0.375
+[horizon] imdb n=64: D=0.208  A=0.542
+[horizon] imdb n=128: D=0.083  A=0.583
+[horizon] imdb n=256: D=0.000  A=0.583
+[horizon] imdb /tmp/shrink_smoke_8scfp1pd/tiny_a: h90 = 116.7 tokens, gamma = 0.56, median field length 216 tokens
+Loading weights:   0%|          | 0/51 [00:00<?, ?it/s]Loading weights: 100%|██████████| 51/51 [00:00<00:00, 7096.25it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (530 > 512). Running this sequence through the model will result in indexing errors
+[horizon] imdb n=0: D=0.042  A=0.667
+[horizon] imdb n=4: D=0.167  A=0.708
+[horizon] imdb n=8: D=0.292  A=0.667
+[horizon] imdb n=16: D=0.208  A=0.750
+[horizon] imdb n=32: D=0.042  A=0.667
+[horizon] imdb n=64: D=0.042  A=0.583
+[horizon] imdb n=128: D=0.000  A=0.625
+[horizon] imdb n=256: D=0.000  A=0.625
+[horizon] imdb /tmp/shrink_smoke_8scfp1pd/ckpt/imdb/__tmp__shrink_smoke_8scfp1pd__tiny_c: h90 = 0.0 tokens, gamma = 0.68, median field length 216 tokens
+
+SMOKE TEST PASSED (outputs in /tmp/shrink_smoke_8scfp1pd, deleted now)

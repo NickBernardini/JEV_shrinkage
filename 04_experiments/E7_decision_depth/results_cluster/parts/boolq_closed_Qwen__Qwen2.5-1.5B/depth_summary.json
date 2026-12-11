@@ -1,0 +1,98 @@
+{
+ "ladder": "qwen25",
+ "task": "boolq_closed",
+ "model": "Qwen/Qwen2.5-1.5B",
+ "params_total": 1543714304,
+ "params_input_embedding": 233373696,
+ "params_unembedding": 0,
+ "tied": true,
+ "d_model": 1536,
+ "params_backbone": 1543714304,
+ "n_blocks": 28,
+ "delta": 0.01,
+ "h_floor_bits": 0.9572064696685413,
+ "lstar_val": 16,
+ "lstar_val_frac": 0.5714285714285714,
+ "lstar_val_test_diff": 0.009,
+ "lstar_val_test_lo": -0.01,
+ "lstar_val_passes": true,
+ "lstar_val_tried": [
+  [
+   0,
+   false
+  ],
+  [
+   1,
+   false
+  ],
+  [
+   2,
+   false
+  ],
+  [
+   3,
+   false
+  ],
+  [
+   5,
+   false
+  ],
+  [
+   6,
+   false
+  ],
+  [
+   7,
+   false
+  ],
+  [
+   8,
+   false
+  ],
+  [
+   9,
+   false
+  ],
+  [
+   10,
+   false
+  ],
+  [
+   11,
+   false
+  ],
+  [
+   12,
+   false
+  ],
+  [
+   13,
+   false
+  ],
+  [
+   14,
+   false
+  ],
+  [
+   15,
+   false
+  ],
+  [
+   16,
+   true
+  ]
+ ],
+ "lstar_seq": 22,
+ "lstar_seq_frac": 0.7857142857142857,
+ "best_layer": 24,
+ "best_layer_frac": 0.8571428571428571,
+ "acc_last": 0.635,
+ "acc_lstar": 0.644,
+ "acc_best": 0.6475,
+ "val_acc_last": 0.613,
+ "size_full": 1543717378,
+ "size_lstar": 982142831,
+ "size_best": 1356525862,
+ "R_depth": 1.5717850085289682,
+ "R_depth_seq": 1.2223300189857538
+}

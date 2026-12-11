@@ -1,0 +1,8 @@
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run all8
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run all8
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run ho_typed
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run ho_typed
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run ho_boolq
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run ho_boolq
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side dm --run ho_mmlu
+python 04_experiments/E12_cross_training/run_e12.py --ckpt Qwen/Qwen2.5-0.5B --side lm --run ho_mmlu

@@ -1,0 +1,14 @@
+ladder,task,floor,ceiling,jev
+pythia,ag_news,0.258,0.932,0.885
+pythia,anli,0.3475,0.75,0.74
+pythia,boolq,0.6215,0.912,0.912
+pythia,boolq_closed,0.6215,0.648,
+pythia,imdb,0.5175,0.97,0.965
+pythia,mmlu,0.2665,0.92,0.918
+pythia,typed_all,0.4785,0.83,0.727
+pythia,typed_noul,0.625,0.84,0.775
+qwen,boolq,0.6215,0.912,0.912
+qwen,boolq_closed,0.6215,0.737,
+qwen,mmlu,0.2665,0.92,0.918
+qwen,typed_all,0.4785,0.83,0.727
+qwen,typed_noul,0.625,0.8517,0.775

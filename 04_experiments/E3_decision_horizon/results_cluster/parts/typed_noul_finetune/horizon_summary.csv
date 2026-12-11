@@ -1,0 +1,2 @@
+task,family,model,h90_tokens,gamma,median_field_tokens,full_accuracy,n_test,timestamp
+typed_noul,finetune,/home/nickb9/orcd/pool/ckpt/typed_noul/EleutherAI__pythia-1.4b,291.2690421118963,0.27139856536638957,248.0,0.78,600,2026-11-22 11:57:32
